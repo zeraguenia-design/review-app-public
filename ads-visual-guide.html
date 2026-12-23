@@ -1,0 +1,2682 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>الإشهار في البيئة الرقمية — الدليل البصري التفاعلي للمحاضرات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-subtle: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --secondary-tint: #eef4f6;
+      --tertiary: #785008;
+      --tertiary-tint: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-tint: #fef2f2;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* 2. RTL Arabic + Editorial Font Pairing */
+      --font-headline: 'Amiri', 'Source Serif 4', serif;
+      --font-body: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'IBM Plex Sans Arabic', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', monospace;
+
+      /* Shape & Effects */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0em;
+      --label-tracking: 0em;
+
+      /* 3. Shared Tokens */
+      --positive: #2b6e52;
+      --positive-tint: #eaf4ef;
+      --warning: #785008;
+      --warning-tint: #fdf6e2;
+      --focus: #1f4e5f;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 3.85rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.45rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+    a { color: var(--secondary); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--on-surface); }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-start {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: lining-nums tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      line-height: 1.45;
+    }
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      line-height: 1.3;
+    }
+
+    /* Figure Cards & Asides */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .figure-kicker {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--secondary-tint);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .example-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-inline-start: 4px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .verify-box {
+      background: var(--warning-tint);
+      border: 1px solid var(--outline-variant);
+      border-inline-start: 4px solid var(--tertiary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .tag-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+    .tag-notes { background: var(--surface-container-high); color: var(--on-surface); }
+    .tag-enrichment { background: var(--secondary-tint); color: var(--secondary); }
+    .tag-example { background: var(--positive-tint); color: var(--positive); }
+    .tag-verify { background: var(--tertiary-tint); color: var(--tertiary); }
+
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      direction: ltr;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--secondary); }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-subtle);
+    }
+    .btn-secondary:hover { background: var(--surface-container); }
+    .btn-secondary[aria-pressed="true"],
+    .btn-tab[aria-selected="true"],
+    .btn-choice.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn-review {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-review:hover { background: var(--surface-container); }
+    .btn-review[aria-pressed="true"] {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Layout Grids */
+    .prose-col { max-width: 68ch; }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .equal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stack-sm { display: flex; flex-direction: column; gap: var(--space-sm); }
+    .stack-md { display: flex; flex-direction: column; gap: var(--space-md); }
+    .stack-lg { display: flex; flex-direction: column; gap: var(--space-lg); }
+
+    /* Hero & Navigation Index */
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+    }
+    .index-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .index-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-weight: 500;
+      font-size: 0.92rem;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .index-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .index-link.is-done {
+      border-inline-start: 4px solid var(--positive);
+    }
+    .progress-bar-wrap {
+      background: var(--surface-container-high);
+      height: 10px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--positive);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+      font-size: 0.95rem;
+    }
+    thead th {
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Interactive Elements Specifics */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .svg-stage {
+      width: 100%;
+      min-height: 240px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 340px;
+      display: block;
+    }
+
+    /* Z-Pattern Simulator */
+    .z-canvas {
+      position: relative;
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 320px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: var(--space-md);
+    }
+    .z-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .z-zone {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      text-align: center;
+    }
+    .z-zone.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+      box-shadow: 0 0 0 3px var(--tertiary-tint);
+    }
+    .z-center-product {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--rounded);
+    }
+
+    /* Calculators & Sliders */
+    .control-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .field-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .metric-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.75rem;
+      color: var(--secondary);
+      line-height: 1.1;
+    }
+
+    /* Flashcards & Accordions */
+    .flashcard {
+      background: var(--surface-container-low);
+      border: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .flashcard:hover { background: var(--surface-container); }
+    .flashcard-answer {
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .qa-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .qa-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: var(--space-md) var(--space-lg);
+      text-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-weight: 600;
+      min-height: 48px;
+    }
+    .qa-trigger:hover { background: var(--surface-container); }
+    .qa-panel {
+      padding: 0 var(--space-lg) var(--space-md) var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+    }
+
+    .verify-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .verify-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--positive);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .verify-item.is-checked {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+    }
+
+    /* Container queries for interactive cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 560px) {
+      .adaptive-two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-lg);
+        align-items: start;
+      }
+    }
+    @container (max-width: 559px) {
+      .adaptive-two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .list-clean {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .status-ok { background: var(--positive-tint); color: var(--positive); }
+    .status-warn { background: var(--warning-tint); color: var(--warning); }
+    .status-bad { background: var(--error-tint); color: var(--error); }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .split-grid, .equal-grid { grid-template-columns: minmax(0, 1fr); }
+      .figure-card { padding: var(--space-md); }
+      .z-row { flex-direction: column; align-items: stretch; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO & ORIENTATION -->
+    <header class="stack-lg">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">دليل المحاضرات التفاعلي</span>
+          <span class="dossier-meta">محاضرات <span class="mono-num">10/10 • 24/10 • 07/11 • 21/11 • 05/12</span></span>
+        </div>
+        <span class="dossier-meta" id="progress-summary-badge">تمت مراجعة <span class="mono-num" id="reviewed-count">0</span> من <span class="mono-num">9</span> محاور</span>
+      </div>
+
+      <div class="stack-sm">
+        <h1 class="hero-title">الإشهار في البيئة الرقمية</h1>
+        <p class="subhead">دليل مرئي تفاعلي مفصّل يجمع متن المحاضرات، الإثراءات المنهجية، الأمثلة التطبيقية، ونقاط المراجعة في مسار دراسي متكامل.</p>
+      </div>
+
+      <div class="legend-strip" aria-label="دليل رموز القراءة">
+        <strong style="font-size: var(--label-size);">كيف تقرأ الدليل:</strong>
+        <span class="tag-label tag-notes" style="margin:0;">من ملاحظاتك: ما ورد في الدفتر</span>
+        <span class="tag-label tag-enrichment" style="margin:0;">إثراء: تعميق مفاهيمي</span>
+        <span class="tag-label tag-example" style="margin:0;">مثال: لتقريب الفكرة</span>
+        <span class="tag-label tag-verify" style="margin:0;">(؟) للمراجعة: يُتحقق منه مع الأستاذ أو الزملاء</span>
+      </div>
+
+      <!-- Progress + Jump Map -->
+      <section class="figure-card stack-md" aria-label="خريطة المحاور وتتبع المراجعة">
+        <div class="figure-card-header" style="margin-bottom: 0;">
+          <div>
+            <h2 class="card-title" style="margin: 0;">خريطة المحاور التسعة ومؤشر الإنجاز</h2>
+            <p class="dossier-meta" style="margin: var(--space-xs) 0 0 0;">اختر أي محور للانتقال المباشر، أو علّم المحاور التي أتممت مراجعتها لحفظ تقدمك.</p>
+          </div>
+          <div style="display:flex; align-items:center; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">إعادة ضبط التقدم</button>
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="study-progressbar">
+          <div class="progress-bar-fill" id="study-progress-fill"></div>
+        </div>
+
+        <nav class="index-nav" aria-label="روابط المحاور">
+          <a class="index-link" href="#axis-1" id="nav-axis-1"><span>01. المفهوم والثالوث والتاريخ</span><span class="index-num">01</span></a>
+          <a class="index-link" href="#axis-2" id="nav-axis-2"><span>02. الخصائص السبع ونمط Z</span><span class="index-num">02</span></a>
+          <a class="index-link" href="#axis-3" id="nav-axis-3"><span>03. الأهداف ودورة الحياة والقياس</span><span class="index-num">03</span></a>
+          <a class="index-link" href="#axis-4" id="nav-axis-4"><span>04. AIDA والاستمالات والمعنى</span><span class="index-num">04</span></a>
+          <a class="index-link" href="#axis-5" id="nav-axis-5"><span>05. المؤسسي والخبرة المباشرة</span><span class="index-num">05</span></a>
+          <a class="index-link" href="#axis-6" id="nav-axis-6"><span>06. الحملة الإشهارية والتكرار</span><span class="index-num">06</span></a>
+          <a class="index-link" href="#axis-7" id="nav-axis-7"><span>07. أخلاقيات الإشهار الخمس</span><span class="index-num">07</span></a>
+          <a class="index-link" href="#axis-8" id="nav-axis-8"><span>08. هندسة الجماهير والسلطة</span><span class="index-num">08</span></a>
+          <a class="index-link" href="#axis-9" id="nav-axis-9"><span>09. الذكاء الاصطناعي والملكية</span><span class="index-num">09</span></a>
+          <a class="index-link" href="#axis-10" id="nav-axis-10"><span>10. المصطلحات وأسئلة المراجعة</span><span class="index-num">10</span></a>
+        </nav>
+      </section>
+    </header>
+
+    <!-- AXIS 1 -->
+    <section id="axis-1" class="stack-lg reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">المحور 01</span>
+          <span class="dossier-meta">التعريف • الثالوث • السياق التاريخي • المؤسسة الإعلامية</span>
+        </div>
+        <button type="button" class="btn-review" data-axis="axis-1" aria-pressed="false" onclick="toggleAxisReviewed('axis-1')">
+          <i data-lucide="check-circle-2" style="width:16px;height:16px;" aria-hidden="true"></i>
+          <span>تحديد كمُراجَع</span>
+        </button>
+      </div>
+
+      <div>
+        <h2 class="section-title">الإشهار الرقمي: اتصال إقناعي افتراضي يهاجر من السوق المادي إلى الشاشة</h2>
+        <p class="subhead">آلية تسويقية تقوم على ثالوث الإقناع واللا-شخصية والدفع المالي، وتعتمد في نجاحها على إثارة الانتباه وسط زحام الرسائل اليومية.</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="stack-md prose-col">
+          <div class="stack-sm">
+            <span class="tag-label tag-notes">من ملاحظاتك</span>
+            <ul class="list-clean">
+              <li><strong>المفهوم العام:</strong> الإشهار آلية أساسية لتنفيذ الاستراتيجيات التسويقية للاتصال الإقناعي.</li>
+              <li><strong>الإشهار في البيئة الرقمية (الإلكتروني):</strong> كل شكل من أشكال الاتصال يُمارَس في البيئة الرقمية ولا يكون له وجود مادي بل هو <strong>افتراضي</strong>، ويمثل الرسائل التي تمررها مؤسسة عبر تقنية معينة إلى جماهير (اتصال إقناعي وإغرائي) وصولاً إلى الاقتناع بالخدمة أو الفكرة.</li>
+              <li><strong>الخصائص الأساسية:</strong> يستهدف الإغراء لإقناع الجمهور المستهدف، ويجمع غالباً بين <strong>الاستمالات العقلية والعاطفية معاً</strong>، وهو <strong>إشهار مدفوع</strong>.</li>
+              <li><strong>عوامل النجاح:</strong> إثارة انتباه المتلقي مهمة جداً لأنه يتلقى يومياً رسائل كثيرة؛ وتحدد مهارات الاتصال (ومهارات الصحفي) مع الإبداع والابتكار والارتكاز على الصورة (كما في فيسبوك) مدى نجاح الإشهار.</li>
+              <li><strong>الانتشار الرقمي:</strong> الإشهار في البيئة الرقمية لا محدود في الانتشار، وتتحكم فيه ميزانية المؤسسة.</li>
+            </ul>
+          </div>
+
+          <div class="aside-box">
+            <span class="tag-label tag-enrichment">إثراء: تمييز ثالوث الإشهار</span>
+            <p style="margin: 0;">يقوم <strong>ثالوث الإشهار</strong> على ثلاثة أركان: <strong>اتصال إقناعي + غير شخصي + مدفوع</strong>. «غير شخصي» تعني أنه لا يُوجَّه لشخص بعينه وجهاً لوجه (بخلاف البيع الشخصي). و«مدفوع» تعني أن المعلن يتحكم في الرسالة وموعدها ومكانها لأنه دفع مقابلاً، بخلاف <strong>الإعلام المكتسب</strong> في العلاقات العامة حين تظهر المؤسسة في تغطية صحفية مجانية.</p>
+          </div>
+        </div>
+
+        <!-- Interactive 1A: Triad & Subject Explorer -->
+        <div class="figure-card stack-md">
+          <div class="figure-card-header">
+            <h3 class="card-title" style="margin:0;">مستكشف ثالوث الإشهار وموضوعاته</h3>
+            <span class="figure-kicker">مختبر تفاعلي 1أ</span>
+          </div>
+
+          <div class="pill-row" role="tablist" aria-label="أركان وموضوعات الإشهار">
+            <button type="button" class="btn btn-secondary btn-choice is-active" onclick="selectTriadItem('persuasive', this)">1. اتصال إقناعي</button>
+            <button type="button" class="btn btn-secondary btn-choice" onclick="selectTriadItem('impersonal', this)">2. غير شخصي</button>
+            <button type="button" class="btn btn-secondary btn-choice" onclick="selectTriadItem('paid', this)">3. مدفوع الأجر</button>
+            <button type="button" class="btn btn-secondary btn-choice" onclick="selectTriadItem('goods', this)">موضوع: سلعة</button>
+            <button type="button" class="btn btn-secondary btn-choice" onclick="selectTriadItem('service', this)">موضوع: خدمة</button>
+            <button type="button" class="btn btn-secondary btn-choice" onclick="selectTriadItem('idea', this)">موضوع: فكرة</button>
+          </div>
+
+          <div class="svg-stage" style="min-height: 190px;">
+            <svg viewBox="0 0 420 185" role="img" aria-label="مخطط ثالوث الإشهار وموضوعاته الثلاثة">
+              <polygon points="210,24 85,152 335,152" fill="none" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"></polygon>
+              <circle id="triad-node-persuasive" cx="210" cy="24" r="18" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"></circle>
+              <text x="210" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">إقناعي</text>
+
+              <circle id="triad-node-impersonal" cx="85" cy="152" r="18" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></circle>
+              <text x="85" y="157" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">غير شخصي</text>
+
+              <circle id="triad-node-paid" cx="335" cy="152" r="18" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></circle>
+              <text x="335" y="157" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">مدفوع</text>
+
+              <rect x="148" y="84" width="124" height="36" rx="4" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1"></rect>
+              <text x="210" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-secondary)" id="triad-center-label">سلعة • خدمة • فكرة</text>
+            </svg>
+          </div>
+
+          <div class="example-box" id="triad-detail-box">
+            <strong id="triad-detail-title" style="color: var(--secondary);">الركن الأول: اتصال إقناعي وإغرائي</strong>
+            <p id="triad-detail-text" style="margin: var(--space-xs) 0 0 0;">يستهدف إمالة الجمهور المستهدف وإقناعه عبر المزج بين الحجج العقلية (أرقام ومزايا) والاستمالات العاطفية (صورة وموسيقى) وصولاً إلى الاقتناع.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Historical Trajectory & Media Institution -->
+      <div class="equal-grid">
+        <div class="figure-card stack-md">
+          <div class="figure-card-header">
+            <h3 class="card-title" style="margin:0;">1.2 السياق التاريخي: مسار واحد نحو أوسع جمهور</h3>
+            <span class="figure-kicker">مختبر تفاعلي 1ب</span>
+          </div>
+          <p style="margin:0;">الإشهار ممارسة قديمة لم يُنظَّر لها قديماً (جذورها في العصر الإغريقي والروماني والحضارة المصرية)، لكن تحوّله الفعلي بدأ مع <strong>الثورة الصناعية</strong> التي ضاعفت الإنتاج فدعمته الرأسمالية لتصريفه وخلق حاجات جديدة، وصولاً إلى <strong>الهجرة من الواقع المادي إلى الافتراضي</strong>.</p>
+
+          <div class="pill-row">
+            <button type="button" class="btn btn-secondary btn-choice is-active" onclick="selectHistoryStep(0, this)">1. السوق الشفهي</button>
+            <button type="button" class="btn btn-secondary btn-choice" onclick="selectHistoryStep(1, this)">2. الصحافة المطبوعة</button>
+            <button type="button" class="btn btn-secondary btn-choice" onclick="selectHistoryStep(2, this)">3. التلفزيون</button>
+            <button type="button" class="btn btn-secondary btn-choice" onclick="selectHistoryStep(3, this)">4. الهاتف والرقمي</button>
+          </div>
+
+          <div class="aside-box" id="history-detail">
+            <strong id="history-title">المرحلة 01 — الإشهار الشفهي في السوق</strong>
+            <p id="history-desc" style="margin: var(--space-xs) 0 0 0;">في الماضي كان البائع ينادي على سلعته مباشرة في السوق أمام المارة؛ ممارسة عملية بلا تنظير أكاديمي. القاعدة الثابتة عبر كل المراحل: البحث عن أوسع جمهور بأقل تكلفة.</p>
+          </div>
+
+          <div class="verify-box">
+            <span class="tag-label tag-verify">(؟) نقطة للمراجعة مع الأستاذ</span>
+            <p style="margin:0;">وردت في الملاحظات عبارة: «قابلية الحاجات لتتولد منها حاجات جديدة» ضمن سياق تطور أساليب التسويق وخلق الحاجات — راجع صياغتها الدقيقة مع أستاذك.</p>
+          </div>
+        </div>
+
+        <div class="figure-card stack-md">
+          <div class="figure-card-header">
+            <h3 class="card-title" style="margin:0;">1.3 الإشهار الرقمي والمؤسسة الإعلامية</h3>
+            <span class="figure-kicker">تمويل واستقلالية</span>
+          </div>
+          <ul class="list-clean">
+            <li><strong>مورد مالي حيوي:</strong> تأتي أهمية الإشهار للمؤسسة الإعلامية بوصفه مورداً مالياً لا يمكنها الاستغناء عنه لتحقيق الإيرادات.</li>
+            <li><strong>تحكّم المستشهرين:</strong> تتحكم وكالة الإشهار والمستشهرون في سوق الإشهار، وقد يرهنون أو يوجّهون <strong>الخط الافتتاحي</strong> واستقلالية الرسائل الاتصالية، بينما يظل المجال مفتوحاً أكثر في الفضاء الإلكتروني.</li>
+            <li><strong>البدايات الرقمية:</strong> انطلقت في الولايات المتحدة عبر صور ثابتة على مواقع إلكترونية، ثم تطورت إلى شراء المساحات الإعلانية، ومنها <strong>الإشهار المفاجئ (<bdi dir="ltr">Pop-up</bdi>)</strong> الذي يظهر فجأة للمستخدم.</li>
+          </ul>
+          <div class="example-box">
+            <span class="tag-label tag-example">مثال تطبيقي</span>
+            <p style="margin:0;">جريدة تعتمد على إعلانات شركة كبرى قد تتردد في نشر تحقيق صحفي ينتقد تلك الشركة؛ وهذا هو التأثير المباشر للمستشهر في الخط الافتتاحي.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AXIS 2 -->
+    <section id="axis-2" class="stack-lg reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">المحور 02</span>
+          <span class="dossier-meta">الوسائل الرقمية • نمط Z • الخصائص السبع • فقاعات الترشيح</span>
+        </div>
+        <button type="button" class="btn-review" data-axis="axis-2" aria-pressed="false" onclick="toggleAxisReviewed('axis-2')">
+          <i data-lucide="check-circle-2" style="width:16px;height:16px;" aria-hidden="true"></i>
+          <span>تحديد كمُراجَع</span>
+        </button>
+      </div>
+
+      <div>
+        <h2 class="section-title">البيئة الرقمية تضبط الإعلان بحركة العين والخوارزميات والذكاء الاصطناعي</h2>
+        <p class="subhead">من محركات البحث ومواقع التواصل إلى نمط Z في التصميم، وصولاً إلى الاستهداف الدقيق وإشكالية التنميط بالذكاء الاصطناعي.</p>
+      </div>
+
+      <!-- Interactive 2A: Z-Pattern Eye Tracking Simulator -->
+      <div class="figure-card card-wrapper stack-md">
+        <div class="figure-card-header">
+          <div>
+            <h3 class="card-title" style="margin:0;">2.1 وسائل الإشهار الرقمي ومختبر نمط حركة العين (<bdi dir="ltr">Z-Pattern</bdi>)</h3>
+            <p class="dossier-meta" style="margin: var(--space-xs) 0 0 0;">تشمل الوسائل: محركات البحث (<bdi dir="ltr">SEO</bdi>)، المدونات، المواقع الإلكترونية، ومواقع التواصل؛ ويتسم الإشهار فيها بالآنية والدقة وارتباطه بالحدث (مثل إعلان وسط مباراة كرة قدم).</p>
+          </div>
+          <span class="figure-kicker">مختبر تفاعلي 2أ</span>
+        </div>
+
+        <div class="adaptive-two">
+          <div class="z-canvas" aria-label="محاكي نمط حركة العين Z في إعلان تجارة إلكترونية">
+            <div class="z-row" dir="ltr">
+              <button type="button" class="z-zone is-active" id="z-stop-1" onclick="selectZStop(1)">
+                <span class="mono-num">01</span> الشعار (أعلى اليسار)
+              </button>
+              <button type="button" class="z-zone" id="z-stop-2" onclick="selectZStop(2)">
+                <span class="mono-num">02</span> عنوان العرض (أعلى اليمين)
+              </button>
+            </div>
+
+            <div class="z-center-product">
+              <span class="dossier-meta">مسار قطري عبر صورة المنتج في الوسط</span>
+              <svg viewBox="0 0 280 76" style="max-width: 260px;" aria-hidden="true">
+                <line x1="28" y1="12" x2="252" y2="12" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 3"></line>
+                <line x1="252" y1="12" x2="28" y2="64" stroke="var(--data-1)" stroke-width="2.5"></line>
+                <line x1="28" y1="64" x2="252" y2="64" stroke="var(--data-2)" stroke-width="2.5"></line>
+                <circle cx="28" cy="12" r="5" fill="var(--data-1)"></circle>
+                <circle cx="252" cy="12" r="5" fill="var(--data-1)"></circle>
+                <circle cx="28" cy="64" r="5" fill="var(--data-2)"></circle>
+                <circle cx="252" cy="64" r="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"></circle>
+              </svg>
+              <span style="font-size: 0.9rem; font-weight: 600;">صورة المنتج + المزايا المختصرة</span>
+            </div>
+
+            <div class="z-row" dir="ltr">
+              <button type="button" class="z-zone" id="z-stop-3" onclick="selectZStop(3)">
+                <span class="mono-num">03</span> السعر (أسفل اليسار)
+              </button>
+              <button type="button" class="z-zone" id="z-stop-4" onclick="selectZStop(4)">
+                <span class="mono-num">04</span> زر الفعل «اشترِ الآن» (أسفل اليمين)
+              </button>
+            </div>
+          </div>
+
+          <div class="stack-md">
+            <div class="aside-box" style="margin:0;">
+              <span class="tag-label tag-enrichment">تفسير المحطة المختارة</span>
+              <h4 id="z-explain-title" style="margin: 0 0 var(--space-xs) 0; color: var(--secondary);">المحطة 01: بداية المسح البصري أعلى اليسار</h4>
+              <p id="z-explain-body" style="margin: 0;">تبدأ العين في تفاعلها مع الشاشة وفق نمط <bdi dir="ltr">Z</bdi> من أعلى اليسار نحو اليمين؛ لذا يُثبَّت شعار المؤسسة في الزاوية الأولى لضمان التعرف الفوري على الهوية قبل تشتت الانتباه.</p>
+            </div>
+
+            <div class="pill-row">
+              <button type="button" class="btn btn-primary" onclick="cycleZStop()">الخطوة التالية في مسار Z</button>
+            </div>
+
+            <div class="example-box">
+              <span class="tag-label tag-notes">تحديان هيكليان في المنصات الرقمية</span>
+              <ul class="list-clean">
+                <li><strong>أول تحدٍ:</strong> لفت الانتباه (حرف <bdi dir="ltr">A</bdi> في <bdi dir="ltr">AIDA</bdi>) بسبب كثرة الرسائل التي يتلقاها الفرد يومياً.</li>
+                <li><strong>تمويل المنصات:</strong> الإشهار هو العصب الرئيسي والمورد الذي تعيش منه المنصات الرقمية والوسائط الضخمة (فيسبوك، يوتيوب، وشركات تطوير تطبيقات الذكاء الاصطناعي) فتجمع البيانات لتبيع للمعلن جمهوراً دقيقاً.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 2B: 7 Characteristics Explorer -->
+      <div class="figure-card stack-md">
+        <div class="figure-card-header">
+          <h3 class="card-title" style="margin:0;">2.2 خصائص الإشهار الرقمي السبع وخصوصية اتصاله (محاضرة <span class="mono-num">24/10</span>)</h3>
+          <span class="figure-kicker">مختبر تفاعلي 2ب</span>
+        </div>
+
+        <div class="pill-row" aria-label="تصفية خصائص الإشهار الرقمي">
+          <button type="button" class="btn btn-secondary btn-choice is-active" onclick="filterFeatures('all', this)">عرض الكل (7)</button>
+          <button type="button" class="btn btn-secondary btn-choice" onclick="filterFeatures('data', this)">البيانات والخوارزميات</button>
+          <button type="button" class="btn btn-secondary btn-choice" onclick="filterFeatures('media', this)">التفاعل والوسائط</button>
+          <button type="button" class="btn btn-secondary btn-choice" onclick="filterFeatures('ai', this)">الذكاء الاصطناعي والتقييم</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 60px;">الرقم</th>
+                <th style="width: 22%;">الخاصية</th>
+                <th>المضمون والملاحظات من المحاضرة</th>
+                <th style="width: 30%;">المثال التطبيقي</th>
+              </tr>
+            </thead>
+            <tbody id="features-table-body">
+              <tr data-cat="data">
+                <td><span class="index-num">01</span></td>
+                <td><strong>الاستهداف الدقيق</strong></td>
+                <td>أول ميزة؛ يرتبط بالبيانات وبفقاعات الترشيح، والذكاء الاصطناعي أداة مهمة في تنفيذه.</td>
+                <td>عيادة تعرض إعلانها فقط لمن يسكن ضمن 10 كم ويبحث عن «طبيب بيطري».</td>
+              </tr>
+              <tr data-cat="media">
+                <td><span class="index-num">02</span></td>
+                <td><strong>التفاعلية</strong></td>
+                <td>الإشهار الرقمي تفاعلي بالدرجة الأولى عكس البيئة الكلاسيكية واللوحة الطرقية، لأنه يقيس الاستجابة فوراً (إعجاب، تعليق، استفسار).</td>
+                <td>متابع يعلّق «ما السعر؟» فترد الصفحة خلال دقائق.</td>
+              </tr>
+              <tr data-cat="media">
+                <td><span class="index-num">03</span></td>
+                <td><strong>تعدد الوسائط</strong></td>
+                <td>التنوع والتكامل بدمج النصوص والصور المتحركة والفيديو والصوت والمؤثرات البصرية في قالب واحد لتعزيز جاذبية الرسالة.</td>
+                <td>فيديو قصير + موسيقى + نص على الشاشة + زر «احجز».</td>
+              </tr>
+              <tr data-cat="media">
+                <td><span class="index-num">04</span></td>
+                <td><strong>المرونة وقابلية التعديل</strong></td>
+                <td>إمكانية تعديل الإشهار أثناء الحملة حسب مرحلة دورة حياة المنتج أو ردود فعل الجمهور.</td>
+                <td>تغيير الصورة أو الشعار أثناء الحملة إذا لوحظ ضعف التفاعل.</td>
+              </tr>
+              <tr data-cat="data">
+                <td><span class="index-num">05</span></td>
+                <td><strong>التخصيص (الشخصنة)</strong></td>
+                <td>تشتغل الخوارزميات على <strong>فقاعات الترشيح</strong> (مفهوم إيلي باريزر) بناءً على اهتمامات الفرد وميولاته فتَعزله في محتوى متشابه.</td>
+                <td>كل شخص يرى إعلاناً مختلفاً على هاتفه حسب ما بحث عنه سابقاً.</td>
+              </tr>
+              <tr data-cat="ai">
+                <td><span class="index-num">06</span></td>
+                <td><strong>قابلية التقييم</strong></td>
+                <td>قياس الأداء الرقمي مباشرة بالأرقام والمؤشرات الدقيقة بدل الاكتفاء بالتقدير النظري.</td>
+                <td>رؤية عدد النقرات والمشاهدات والطلبات الفعلية لكل إعلان.</td>
+              </tr>
+              <tr data-cat="ai">
+                <td><span class="index-num">07</span></td>
+                <td><strong>الاعتماد على الذكاء الاصطناعي</strong></td>
+                <td>سهل وصعب في آنٍ واحد؛ تكمن الصعوبة في <strong>التنميط</strong>: القوالب الجاهزة تعيد إنتاج الأفكار نفسها، مما يطرح إشكالية الإبداع.</td>
+                <td>عشر شركات تطلب من الأداة نفسها شعاراً لمطعم فتحصل على شعارات متقاربة.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- AXIS 3 -->
+    <section id="axis-3" class="stack-lg reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">المحور 03</span>
+          <span class="dossier-meta">الأهداف الثلاثة • دورة حياة المنتج • قياس الفعالية</span>
+        </div>
+        <button type="button" class="btn-review" data-axis="axis-3" aria-pressed="false" onclick="toggleAxisReviewed('axis-3')">
+          <i data-lucide="check-circle-2" style="width:16px;height:16px;" aria-hidden="true"></i>
+          <span>تحديد كمُراجَع</span>
+        </button>
+      </div>
+
+      <div>
+        <h2 class="section-title">مرونة الإشهار تتكيّف مع دورة حياة المنتج وتُقاس فعلياً بالنقر والتحويل</h2>
+        <p class="subhead">يتدرج الإشهار من بناء الوعي إلى الإقناع فالاحتفاظ بالعملاء، وتتحول أدوات القياس من عدد الطبعات إلى تتبع السلوك والتعليقات.</p>
+      </div>
+
+      <!-- 3.1 Goals -->
+      <div class="card-grid">
+        <div class="figure-card stack-sm">
+          <span class="index-num">الهدف 01</span>
+          <h3 class="card-title" style="margin:0;">زيادة الوعي بالعلامة التجارية</h3>
+          <p style="margin:0;">تعريف الجمهور باسم المنتج أو المؤسسة لتهيئة السوق وارتفاع المبيعات لاحقاً.</p>
+          <p style="margin:0; font-size:0.9rem; color: var(--secondary);"><strong>مثال متجر الملابس:</strong> حملة تعريف بالاسم في الشهر الأول.</p>
+        </div>
+        <div class="figure-card stack-sm">
+          <span class="index-num">الهدف 02</span>
+          <h3 class="card-title" style="margin:0;">التأثير في المتلقي والإقناع</h3>
+          <p style="margin:0;">دفع الزبون المهتم لتفضيل العرض واتخاذ خطوة عملية نحو الشراء.</p>
+          <p style="margin:0; font-size:0.9rem; color: var(--secondary);"><strong>مثال متجر الملابس:</strong> إعلان بتخفيض محدود لمن زار الصفحة.</p>
+        </div>
+        <div class="figure-card stack-sm">
+          <span class="index-num">الهدف 03</span>
+          <h3 class="card-title" style="margin:0;">الاحتفاظ بالعملاء (الولاء)</h3>
+          <p style="margin:0;">تحقيق مبيعات متكررة وبناء علاقة مستمرة مع الزبون بعد الشراء.</p>
+          <p style="margin:0; font-size:0.9rem; color: var(--secondary);"><strong>مثال متجر الملابس:</strong> نقاط ولاء ورسالة «شكراً لثقتكم».</p>
+        </div>
+      </div>
+
+      <!-- Interactive 3A: Product Lifecycle Explorer -->
+      <div class="figure-card card-wrapper stack-md">
+        <div class="figure-card-header">
+          <div>
+            <h3 class="card-title" style="margin:0;">3.2 دورة حياة المنتج ونوع الإشهار المناسب لكل مرحلة</h3>
+            <p class="dossier-meta" style="margin: var(--space-xs) 0 0 0;">حسن تصميم الرسالة الإعلامية لا يلغي جودة المنتج. اضغط على أي مرحلة على المنحنى لاستعراض نوع الإشهار ومثاله.</p>
+          </div>
+          <span class="figure-kicker">مختبر تفاعلي 3أ</span>
+        </div>
+
+        <div class="adaptive-two">
+          <div class="stack-sm">
+            <div class="svg-stage" style="min-height: 220px;">
+              <svg viewBox="0 0 460 210" role="img" aria-label="منحنى دورة حياة المنتج بمراحله الأربع">
+                <line x1="30" y1="175" x2="435" y2="175" stroke="var(--outline)" stroke-width="1.5"></line>
+                <line x1="130" y1="20" x2="130" y2="175" stroke="var(--outline-variant)" stroke-dasharray="3 3"></line>
+                <line x1="235" y1="20" x2="235" y2="175" stroke="var(--outline-variant)" stroke-dasharray="3 3"></line>
+                <line x1="340" y1="20" x2="340" y2="175" stroke="var(--outline-variant)" stroke-dasharray="3 3"></line>
+
+                <path d="M 35,170 C 90,165 115,130 140,105 C 180,68 215,42 285,42 C 335,42 370,70 430,130" fill="none" stroke="var(--data-1)" stroke-width="3"></path>
+
+                <g style="cursor:pointer;" onclick="selectLifecycleStage(0)">
+                  <circle id="lc-dot-0" cx="85" cy="152" r="9" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"></circle>
+                  <text x="85" y="195" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">1. الإطلاق</text>
+                </g>
+                <g style="cursor:pointer;" onclick="selectLifecycleStage(1)">
+                  <circle id="lc-dot-1" cx="182" cy="72" r="8" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2"></circle>
+                  <text x="182" y="195" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">2. النمو</text>
+                </g>
+                <g style="cursor:pointer;" onclick="selectLifecycleStage(2)">
+                  <circle id="lc-dot-2" cx="288" cy="42" r="8" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2"></circle>
+                  <text x="288" y="195" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">3. النضج</text>
+                </g>
+                <g style="cursor:pointer;" onclick="selectLifecycleStage(3)">
+                  <circle id="lc-dot-3" cx="388" cy="95" r="8" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2"></circle>
+                  <text x="388" y="195" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">4. الانحدار</text>
+                </g>
+              </svg>
+            </div>
+            <div class="pill-row">
+              <button type="button" class="btn btn-secondary btn-choice is-active" id="lc-btn-0" onclick="selectLifecycleStage(0)">الإطلاق</button>
+              <button type="button" class="btn btn-secondary btn-choice" id="lc-btn-1" onclick="selectLifecycleStage(1)">النمو</button>
+              <button type="button" class="btn btn-secondary btn-choice" id="lc-btn-2" onclick="selectLifecycleStage(2)">النضج</button>
+              <button type="button" class="btn btn-secondary btn-choice" id="lc-btn-3" onclick="selectLifecycleStage(3)">الانحدار</button>
+            </div>
+          </div>
+
+          <div class="stack-md">
+            <div class="aside-box" style="margin:0;">
+              <span class="index-num" id="lc-badge">المرحلة 01</span>
+              <h4 id="lc-title" style="margin: var(--space-xs) 0; color: var(--secondary);">الإطلاق (البداية): إعلان تشويقي ثم تعريفي (<bdi dir="ltr">Teaser</bdi>)</h4>
+              <p id="lc-goal" style="margin: 0 0 var(--space-sm) 0;"><strong>الهدف والشدة:</strong> التعريف بالمنتج عبر أكبر جهد إشهاري وترويجي متاح.</p>
+              <p id="lc-example" style="margin: 0;"><strong>مثال (مشروب جديد):</strong> «قريباً... نكهة لم تذقها» ثم الكشف عن النكهة الجديدة.</p>
+            </div>
+
+            <div class="verify-box">
+              <span class="tag-label tag-verify">(؟) نقاط للمراجعة في هذا المحور</span>
+              <ul class="list-clean" style="font-size: 0.92rem;">
+                <li>مصطلح <strong>«أرومة»</strong> (جذور الشجرة وأصلها) والمصطلح اللاتيني <bdi dir="ltr">ARDMA</bdi> الوارد بجانبه في الدفتر.</li>
+                <li>تفاصيل مثال قناة <strong>«الجزيرة»</strong> وترويجها لنفسها بوسائل جديدة وشعارها كرمز وعلامة في مرحلة الانحدار.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 3B: Effectiveness Calculator -->
+      <div class="figure-card stack-md">
+        <div class="figure-card-header">
+          <div>
+            <h3 class="card-title" style="margin:0;">3.3 قياس فعالية الإشهار: من الطبعات إلى مؤشرات الأداء الرقمية</h3>
+            <p class="dossier-meta" style="margin: var(--space-xs) 0 0 0;">التقليدي يُقاس بعدد الطبعات وحسن التصميم؛ أما الرقمي فيُقاس بتتبع المتابعين والتعليقات ومرات الظهور (<bdi dir="ltr">Impressions</bdi>) ونسبة النقر (<bdi dir="ltr">CTR</bdi>) والتحويل.</p>
+          </div>
+          <span class="figure-kicker">حاسبة الأداء 3ب</span>
+        </div>
+
+        <div class="control-row">
+          <div class="field-group">
+            <label for="calc-impressions">مرات الظهور (<bdi dir="ltr">Impressions</bdi>)</label>
+            <input type="number" id="calc-impressions" class="field-input mono-num" value="20000" min="100" step="500" oninput="updateAdMetrics()">
+          </div>
+          <div class="field-group">
+            <label for="calc-clicks">عدد النقرات</label>
+            <input type="number" id="calc-clicks" class="field-input mono-num" value="400" min="0" step="10" oninput="updateAdMetrics()">
+          </div>
+          <div class="field-group">
+            <label for="calc-conversions">عدد الحجوزات / المبيعات</label>
+            <input type="number" id="calc-conversions" class="field-input mono-num" value="40" min="0" step="1" oninput="updateAdMetrics()">
+          </div>
+        </div>
+
+        <div class="metric-strip">
+          <div class="metric-tile">
+            <span class="metric-label">نسبة النقر (<bdi dir="ltr">CTR</bdi>)</span>
+            <span class="metric-value mono-num" id="out-ctr">2.0%</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">نسبة التحويل من النقرات</span>
+            <span class="metric-value mono-num" id="out-conv">10.0%</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">التحويل الإجمالي من الظهور</span>
+            <span class="metric-value mono-num" id="out-total-conv">0.20%</span>
+          </div>
+        </div>
+
+        <div class="example-box">
+          <span class="tag-label tag-example">قراءة المثال التشخيصية (إعلان المطعم)</span>
+          <p id="calc-diagnostic" style="margin:0;">في المثال المرجعي: ظهر الإعلان <span class="mono-num">20,000</span> مرة، فنقر عليه <span class="mono-num">400</span> شخص (<bdi dir="ltr">CTR = 2%</bdi>)، وحجز <span class="mono-num">40</span> منهم (تحويل <span class="mono-num">10%</span>). لكن تكرر <span class="mono-num">100</span> تعليق «غالٍ جداً / الأسعار مرتفعة» هو <strong>رسالة عن السعر والمنتج نفسه</strong> وليس عن جودة تصميم الإعلان فقط.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AXIS 4 -->
+    <section id="axis-4" class="stack-lg reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">المحور 04</span>
+          <span class="dossier-meta">مستويات التأثير • AIDA • الاستمالات • المحور الإشهاري • حروب تشكيل المعنى</span>
+        </div>
+        <button type="button" class="btn-review" data-axis="axis-4" aria-pressed="false" onclick="toggleAxisReviewed('axis-4')">
+          <i data-lucide="check-circle-2" style="width:16px;height:16px;" aria-hidden="true"></i>
+          <span>تحديد كمُراجَع</span>
+        </button>
+      </div>
+
+      <div>
+        <h2 class="section-title">التأثير والاستمالات: غرف الصدى تدفع نحو العاطفة وحروب تشكيل المعنى</h2>
+        <p class="subhead">يعمل الإشهار عبر مستويات معرفية وعاطفية وسلوكية متتابعة، ويصطدم قياس الفعل بعوامل السعر والحاجة والظرف خارج الإعلان.</p>
+      </div>
+
+      <!-- Interactive 4A: AIDA & 3 Impact Levels -->
+      <div class="figure-card card-wrapper stack-md">
+        <div class="figure-card-header">
+          <h3 class="card-title" style="margin:0;">4.1 مستويات التأثير الثلاثة ونموذج <bdi dir="ltr">AIDA</bdi></h3>
+          <span class="figure-kicker">مختبر تفاعلي 4أ</span>
+        </div>
+
+        <div class="adaptive-two">
+          <div class="stack-sm">
+            <button type="button" class="btn btn-secondary btn-choice is-active" onclick="selectAidaStep(0, this)">A — الانتباه (المستوى المعرفي — التحدي الأول)</button>
+            <button type="button" class="btn btn-secondary btn-choice" onclick="selectAidaStep(1, this)">I — الاهتمام (المستوى المعرفي / العقلي المنطقي)</button>
+            <button type="button" class="btn btn-secondary btn-choice" onclick="selectAidaStep(2, this)">D — الرغبة (المستوى العاطفي / الوجداني)</button>
+            <button type="button" class="btn btn-secondary btn-choice" onclick="selectAidaStep(3, this)">A — الفعل (المستوى السلوكي — الأصعب قياساً)</button>
+          </div>
+
+          <div class="aside-box" style="margin:0;">
+            <span class="index-num" id="aida-stage-tag">المرحلة A1 • الانتباه</span>
+            <h4 id="aida-stage-title" style="margin: var(--space-xs) 0; color: var(--secondary);">كسر حاجز الازدحام الرقمي</h4>
+            <p id="aida-stage-desc" style="margin: 0 0 var(--space-sm) 0;">أول تحدٍ في نموذج <bdi dir="ltr">AIDA</bdi> هو لفت الانتباه وسط سيل الرسائل اليومية عبر الإبداع والصورة.</p>
+            <p id="aida-stage-example" style="margin: 0;"><strong>مثال إعلان السيارة:</strong> تلفت الصورة وزاوية التصوير نظرك وسط التمرير على الشاشة.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 4B: Appeals Matrix -->
+      <div class="figure-card stack-md">
+        <div class="figure-card-header">
+          <div>
+            <h3 class="card-title" style="margin:0;">4.2 الاستمالات وفق الجمهور المستهدف وغرف الصدى (<bdi dir="ltr">Echo Chambers</bdi>)</h3>
+            <p class="dossier-meta" style="margin: var(--space-xs) 0 0 0;">يتعرض المستخدم لآراء تشبه رأيه فتتكرر فيتشابه الجمهور ويسهل استهدافه عاطفياً، بينما يميل منطق الخوارزميات للمحتوى العاطفي والسطحي.</p>
+          </div>
+          <span class="figure-kicker">مختبر تفاعلي 4ب</span>
+        </div>
+
+        <div class="pill-row">
+          <button type="button" class="btn btn-secondary btn-choice is-active" onclick="selectAppeal('rational', this)">الاستمالة العقلية</button>
+          <button type="button" class="btn btn-secondary btn-choice" onclick="selectAppeal('emotional', this)">الاستمالة العاطفية</button>
+          <button type="button" class="btn btn-secondary btn-choice" onclick="selectAppeal('fear', this)">استمالة التخويف</button>
+          <button type="button" class="btn btn-secondary btn-choice" onclick="selectAppeal('hybrid', this)">المزاوجة (عاطفي + عقلي)</button>
+          <button type="button" class="btn btn-secondary btn-choice" onclick="selectAppeal('influencers', this)">المؤثرون (Z وألفا)</button>
+        </div>
+
+        <div class="example-box" id="appeal-panel">
+          <h4 id="appeal-title" style="margin: 0 0 var(--space-xs) 0; color: var(--secondary);">الاستمالة العقلانية (المنطق والأرقام)</h4>
+          <p id="appeal-desc" style="margin: 0 0 var(--space-xs) 0;">تخاطب العقل بالمواصفات والمقارنات السعرية والإحصاءات.</p>
+          <p id="appeal-ex" style="margin: 0;"><strong>مثال:</strong> «اشترك بسعر أقل بـ <span class="mono-num">30%</span> من منافسك».</p>
+        </div>
+
+        <div class="verify-box">
+          <span class="tag-label tag-verify">(؟) نقاط للتحقق والملاحظة الثقافية</span>
+          <ul class="list-clean" style="font-size: 0.92rem;">
+            <li><strong>الترفيه والقيم:</strong> صناعة الترفيه ذات بعد قيمي ومالي كبير، والبعد الجمالي صار فاعلاً في السوق؛ راجع تفاصيل مثال منصة <bdi dir="ltr">Netflix</bdi> حول قطع التعامل مع شخص ضرب زوجته علناً ترجيحاً لصورة المؤسسة وقيمها.</li>
+            <li><strong>مثال الصين:</strong> التحقق من دقة المثال المذكور حول غلبة الاستمالات العقلية في الصين.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4.3 Axe Publicitaire & 4.4 Meaning Wars -->
+      <div class="equal-grid">
+        <div class="figure-card stack-md">
+          <div class="figure-card-header">
+            <h3 class="card-title" style="margin:0;">4.3 المحور الإشهاري (<bdi dir="ltr">Axe publicitaire</bdi>) والتغيير</h3>
+            <span class="figure-kicker">الهوية البصرية</span>
+          </div>
+          <p style="margin:0;"><strong>المحور الإشهاري:</strong> الفكرة المركزية أو الوعد الذي تدور حوله الحملة كلها فتعود إليه كل الإعلانات (مثال شركة التأمين: «العائلة أولاً / حماية العائلة»).</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>مسار التغيير</th>
+                  <th>المعنى</th>
+                  <th>المثال</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>التطوير التدريجي</strong></td>
+                  <td>تعديل في الرسالة أو ألوان الشعار دون المساس بالهوية.</td>
+                  <td>تحديث ألوان الشعار مع بقاء الاسم والرمز.</td>
+                </tr>
+                <tr>
+                  <td><strong>الثورة (التغيير الجذري)</strong></td>
+                  <td>تغيير راديكالي للهوية والاسم والشعار بالكامل.</td>
+                  <td>شركة اتصالات جزائرية («نجمة» سابقاً <span style="color:var(--tertiary);">(؟)</span>).</td>
+                </tr>
+                <tr>
+                  <td><strong>أزمة <bdi dir="ltr">BP</bdi> والغسيل الأخضر</strong></td>
+                  <td>تغيير السياسة والشعار نحو التنمية المستدامة لإصلاح الصورة بعد أزمة.</td>
+                  <td>انتُقدت لوجود فجوة بين الشعار الأخضر والواقع (<bdi dir="ltr">Greenwashing</bdi>)، والسنة المكتوبة <span style="color:var(--tertiary);">(؟)</span>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="figure-card stack-md">
+          <div class="figure-card-header">
+            <h3 class="card-title" style="margin:0;">4.4 «حروب تشكيل المعنى» والقيم الثقافية</h3>
+            <span class="figure-kicker">الفردية مقابل الجمعية</span>
+          </div>
+          <p style="margin:0;"><strong>من ملاحظاتك:</strong> تنبثق من الليبرالية الممتدة من الديانة البروتستانتية القائمة على <strong>الفردية</strong>، مع المقابلة بين <strong>الأسرة الممتدة</strong> (البعد الجمعي) و<strong>الأسرة النووية</strong>.</p>
+          <div class="aside-box">
+            <span class="tag-label tag-enrichment">إثراء: ماكس فيبر</span>
+            <p style="margin:0;">يربط عالم الاجتماع <strong>ماكس فيبر</strong> بين الأخلاق البروتستانتية والفردية وروح الرأسمالية.</p>
+          </div>
+          <div class="example-box">
+            <span class="tag-label tag-example">تكييف الرسالة مع قيم الجمهور</span>
+            <p style="margin:0;">إعلان غربي يبرز الإنجاز الفردي بشعار «كن أنت»، مقابل إعلان رمضاني جزائري يبرز «لمة العائلة» والدفء الجماعي.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AXIS 5 -->
+    <section id="axis-5" class="stack-lg reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">المحور 05</span>
+          <span class="dossier-meta">محاضرة <span class="mono-num">21/11/2026</span> • الإشهار المؤسسي • الخبرة المباشرة والثقة</span>
+        </div>
+        <button type="button" class="btn-review" data-axis="axis-5" aria-pressed="false" onclick="toggleAxisReviewed('axis-5')">
+          <i data-lucide="check-circle-2" style="width:16px;height:16px;" aria-hidden="true"></i>
+          <span>تحديد كمُراجَع</span>
+        </button>
+      </div>
+
+      <div>
+        <h2 class="section-title">الإشهار المؤسسي يبني الثقة والسمعة، لكن الخبرة المباشرة هي الحكم النهائي</h2>
+        <p class="subhead">نمطان متكاملان بين الترويج للسلعة وبناء صورة المؤسسة؛ وإذا تعارض الوعد الإعلاني مع تجربة المستهلك، صدّق الناس تجربتهم.</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="figure-card stack-md">
+          <div class="figure-card-header">
+            <h3 class="card-title" style="margin:0;">5.1 مقارنة: إشهار المنتج مقابل إشهار المؤسسة</h3>
+            <span class="figure-kicker">جدول مقارن</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المعيار</th>
+                  <th>إشهار المنتج</th>
+                  <th>الإشهار المؤسسي</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>الهدف</strong></td>
+                  <td>البيع المباشر ورفع المبيعات.</td>
+                  <td>بناء الثقة والصورة والهوية وترسيخ السمعة والحضور الرقمي.</td>
+                </tr>
+                <tr>
+                  <td><strong>المحتوى</strong></td>
+                  <td>المزايا والسعر.</td>
+                  <td>محتوى رمزي: القيم، الثقافة، الهوية، والإسهام المجتمعي.</td>
+                </tr>
+                <tr>
+                  <td><strong>القياس</strong></td>
+                  <td>المبيعات والطلبات.</td>
+                  <td>الاتجاهات والتفاعل وقياس الأثر والسمعة.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="example-box">
+            <span class="tag-label tag-example">مثال: المستشفى الخاص</span>
+            <p style="margin:0;">ينشر فيديو عن فريقه الطبي وأخلاقيات عمله وشهادات مرضاه؛ لا يقول «احجز الآن»، لكنه يرسّخ ثقة تجعل المريض يختاره لاحقاً. وأهم سمة تخدمه رقمياً هي <strong>التخصيص والتفاعلية</strong> مع التزام المصداقية لتجنب التضليل.</p>
+          </div>
+        </div>
+
+        <!-- Interactive 5A: Direct Experience vs Ad Tester -->
+        <div class="figure-card stack-md">
+          <div class="figure-card-header">
+            <h3 class="card-title" style="margin:0;">5.2 معادلة الصورة الذهنية والخبرة المباشرة</h3>
+            <span class="figure-kicker">مختبر تفاعلي 5أ</span>
+          </div>
+          <p style="margin:0;"><strong>المرتكزات الرئيسية للصورة الذهنية هي الثقة</strong>، والخبرة المباشرة هي تجربة المستهلك الفعلية مع المنتج أو الخدمة. اختر حالة لاختبار النتيجة:</p>
+
+          <div class="pill-row">
+            <button type="button" class="btn btn-secondary btn-choice is-active" onclick="selectTrustCase('municipality', this)">حالة البلدية</button>
+            <button type="button" class="btn btn-secondary btn-choice" onclick="selectTrustCase('restaurant', this)">مطعم «خدمة سريعة»</button>
+            <button type="button" class="btn btn-secondary btn-choice" onclick="selectTrustCase('toyota', this)">أزمة <bdi dir="ltr">Toyota</bdi></button>
+          </div>
+
+          <div class="aside-box" id="trust-case-box">
+            <span class="status-badge status-bad" id="trust-status">تعارض الإعلان مع الخبرة = سقوط الثقة</span>
+            <h4 id="trust-title" style="margin: var(--space-sm) 0 var(--space-xs) 0;">البلدية ومنشوراتها الرقمية</h4>
+            <p id="trust-desc" style="margin: 0;">تقدم البلدية خدمات معينة؛ لكن المواطن لا يصدّق ما تنشره في صفحاتها إذا كانت لديه خبرة مباشرة وتجربة سيئة مع خدماتها على أرض الواقع.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AXIS 6 -->
+    <section id="axis-6" class="stack-lg reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">المحور 06</span>
+          <span class="dossier-meta">الدرس 9 • خطوات الحملة • المبادئ الأربعة • التكرار التراكمي</span>
+        </div>
+        <button type="button" class="btn-review" data-axis="axis-6" aria-pressed="false" onclick="toggleAxisReviewed('axis-6')">
+          <i data-lucide="check-circle-2" style="width:16px;height:16px;" aria-hidden="true"></i>
+          <span>تحديد كمُراجَع</span>
+        </button>
+      </div>
+
+      <div>
+        <h2 class="section-title">الحملة الإشهارية: تخطيط منظم من المذكرة إلى المتابعة وتكرار متوازن بلا إشباع</h2>
+        <p class="subhead">جهود اتصالية مخططة لفترة محددة تبني العلاقة وتجذب العملاء، وتعتمد على أثر تراكمي يتراجع إلى ملل إذا تجاوز الحد.</p>
+      </div>
+
+      <!-- 6.1 & 6.2 Campaign Steps & Principles -->
+      <div class="figure-card stack-md">
+        <div class="figure-card-header">
+          <div>
+            <h3 class="card-title" style="margin:0;">6.1 خطوات تصميم الحملة ومبادئها الأساسية (مثال حملة العصير المحلي)</h3>
+            <p class="dossier-meta" style="margin: var(--space-xs) 0 0 0;">الأهداف: بناء العلاقة التجارية، توليد عملاء محتملين، كسب الولاء، استقطاب عملاء جدد، زيادة المبيعات، وبناء الروابط الاجتماعية.</p>
+          </div>
+          <span class="figure-kicker">مختبر تفاعلي 6أ</span>
+        </div>
+
+        <div class="pill-row">
+          <button type="button" class="btn btn-secondary btn-choice is-active" onclick="selectCampaignStep(0, this)">1. المذكرة (<bdi dir="ltr">Brief</bdi>)</button>
+          <button type="button" class="btn btn-secondary btn-choice" onclick="selectCampaignStep(1, this)">2. التخطيط</button>
+          <button type="button" class="btn btn-secondary btn-choice" onclick="selectCampaignStep(2, this)">3. التنفيذ والتصميم</button>
+          <button type="button" class="btn btn-secondary btn-choice" onclick="selectCampaignStep(3, this)">4. المتابعة (<bdi dir="ltr">KPIs</bdi>)</button>
+        </div>
+
+        <div class="equal-grid">
+          <div class="aside-box" style="margin:0;">
+            <span class="index-num" id="camp-step-num">الخطوة 01</span>
+            <h4 id="camp-step-title" style="margin: var(--space-xs) 0; color: var(--secondary);">المذكرة (<bdi dir="ltr">Brief</bdi>): تحديد الوجهة والميزانية</h4>
+            <p id="camp-step-text" style="margin: 0 0 var(--space-sm) 0;">تحديد الهدف الرئيسي والميزانية المرصودة والعائد المتوقع قبل البدء بالإنتاج.</p>
+            <p id="camp-step-ex" style="margin: 0;"><strong>في حملة العصير المحلي (3 أسابيع):</strong> هدف <span class="mono-num">5,000</span> زيارة و<span class="mono-num">100</span> طلب بميزانية محددة.</p>
+          </div>
+
+          <div class="stack-sm">
+            <strong style="color: var(--secondary);">المبادئ الأربعة لنجاح الحملة:</strong>
+            <ul class="list-clean">
+              <li><strong>التنويع:</strong> تنويع الوسائل الرقمية حسب طبيعة الجمهور (فيديو وصور على فيسبوك وإنستغرام).</li>
+              <li><strong>ثبات الشعار:</strong> الشعار ثابت إلا إذا انتقلت المؤسسة لمرحلة أخرى (مثل ترسيخ الصدق والمصداقية).</li>
+              <li><strong>البساطة:</strong> الجاذبية في بساطة التصميم لا في الحجج والأفكار المعقدة (فيديو <span class="mono-num">20</span> ثانية: عامل بستان يقطف الفاكهة).</li>
+              <li><strong>الإفصاح:</strong> شرط ضروري مع الالتزام بالقيم العامة (التصريح بأن المنشور إعلان).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 6B: Frequency & Wear-out Simulator -->
+      <div class="figure-card card-wrapper stack-md">
+        <div class="figure-card-header">
+          <div>
+            <h3 class="card-title" style="margin:0;">6.2 محاكي التكرار والتأثير التراكمي مقابل الإشباع والملل</h3>
+            <p class="dossier-meta" style="margin: var(--space-xs) 0 0 0;">في البيئة الرقمية يمكن التكرار في أي وقت والمتحكم هو الميزانية؛ والقاعدة التقريبية الفعالة هي من <span class="mono-num">3</span> إلى <span class="mono-num">7</span> مرات ظهور.</p>
+          </div>
+          <span class="figure-kicker">مختبر تفاعلي 6ب</span>
+        </div>
+
+        <div class="adaptive-two">
+          <div class="stack-md">
+            <div class="field-group">
+              <label for="freq-slider">اختر عدد مرات ظهور الإعلان للمستخدم الواحد: <strong class="mono-num" id="freq-display">5</strong> مرات</label>
+              <input type="range" id="freq-slider" min="1" max="30" value="5" oninput="updateFrequencySim(this.value)">
+            </div>
+
+            <div class="pill-row">
+              <button type="button" class="btn btn-secondary" onclick="setFrequencyPreset(1)">مرة واحدة (تُنسى)</button>
+              <button type="button" class="btn btn-secondary" onclick="setFrequencyPreset(5)">5 مرات (تُتذكر)</button>
+              <button type="button" class="btn btn-secondary" onclick="setFrequencyPreset(30)">30 مرة/يوم (إزعاج)</button>
+            </div>
+
+            <div class="aside-box" style="margin:0;">
+              <span class="status-badge status-ok" id="freq-badge">النطاق الذهبي: 3 إلى 7 مرات ظهور</span>
+              <h4 id="freq-title" style="margin: var(--space-sm) 0 var(--space-xs) 0;">تأثير تراكمي إيجابي وتذكّر فعّال</h4>
+              <p id="freq-desc" style="margin: 0;">عند <span class="mono-num">5</span> مرات ظهور تتعزز الذاكرة الذهنية بالرسالة الإشهارية دون إرهاق المتلقي أو استنزاف الميزانية في تكرار مضر.</p>
+            </div>
+          </div>
+
+          <div class="svg-stage" style="min-height: 230px;">
+            <svg viewBox="0 0 420 220" role="img" aria-label="منحنى الأثر التراكمي للإعلان مقابل عدد مرات الظهور">
+              <!-- Optimal band -->
+              <rect x="65" y="25" width="70" height="155" fill="var(--positive-tint)"></rect>
+              <text x="100" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="var(--positive)">3–7 مرات</text>
+
+              <!-- Axes -->
+              <line x1="35" y1="180" x2="395" y2="180" stroke="var(--outline)" stroke-width="1.5"></line>
+              <line x1="35" y1="25" x2="35" y2="180" stroke="var(--outline)" stroke-width="1.5"></line>
+
+              <!-- Curve -->
+              <path d="M 45,165 Q 95,45 125,52 T 230,115 T 385,165" fill="none" stroke="var(--data-1)" stroke-width="3"></path>
+
+              <!-- Axis labels -->
+              <text x="45" y="198" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">1</text>
+              <text x="100" y="198" text-anchor="middle" font-size="10" font-weight="700" fill="var(--positive)">5</text>
+              <text x="215" y="198" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">15</text>
+              <text x="385" y="198" text-anchor="middle" font-size="10" fill="var(--error)">30</text>
+              <text x="215" y="214" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">عدد مرات الظهور</text>
+
+              <!-- Dynamic marker -->
+              <line id="freq-guide-line" x1="100" y1="25" x2="100" y2="180" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="3 3"></line>
+              <circle id="freq-dot" cx="100" cy="56" r="7" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"></circle>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AXIS 7 -->
+    <section id="axis-7" class="stack-lg reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">المحور 07</span>
+          <span class="dossier-meta">الأخلاقيات الخمس • مقاصد الشريعة • دوركايم • حماية القُصّر</span>
+        </div>
+        <button type="button" class="btn-review" data-axis="axis-7" aria-pressed="false" onclick="toggleAxisReviewed('axis-7')">
+          <i data-lucide="check-circle-2" style="width:16px;height:16px;" aria-hidden="true"></i>
+          <span>تحديد كمُراجَع</span>
+        </button>
+      </div>
+
+      <div>
+        <h2 class="section-title">أخلاقيات الإشهار الخمس: ضوابط المجتمع والقانون أمام الاستهداف والربح</h2>
+        <p class="subhead">لا يخضع التصميم الإشهاري للمنطق العقلي والتجاري وحده، بل يلتزم بخمس ركائز تحمي المستهلك والمجتمع وديمومة الثقة.</p>
+      </div>
+
+      <div class="figure-card stack-md">
+        <div class="figure-card-header">
+          <h3 class="card-title" style="margin:0;">مستكشف الأخلاقيات الخمس ومواقفها التطبيقية</h3>
+          <span class="figure-kicker">مختبر تفاعلي 07</span>
+        </div>
+
+        <div class="pill-row">
+          <button type="button" class="btn btn-secondary btn-choice is-active" onclick="selectEthic(0, this)">1. احترام قيم المجتمع</button>
+          <button type="button" class="btn btn-secondary btn-choice" onclick="selectEthic(1, this)">2. تحديد هوية المعلن</button>
+          <button type="button" class="btn btn-secondary btn-choice" onclick="selectEthic(2, this)">3. الشفافية (عدم التضليل)</button>
+          <button type="button" class="btn btn-secondary btn-choice" onclick="selectEthic(3, this)">4. المصداقية</button>
+          <button type="button" class="btn btn-secondary btn-choice" onclick="selectEthic(4, this)">5. الخصوصية</button>
+        </div>
+
+        <div class="equal-grid">
+          <div class="aside-box" style="margin:0;">
+            <span class="index-num" id="ethic-num">المبدأ 01</span>
+            <h4 id="ethic-title" style="margin: var(--space-xs) 0; color: var(--secondary);">احترام قيم المجتمع (الكليات الخمس والقهر الجمعي)</h4>
+            <p id="ethic-notes" style="margin: 0;">الرجوع إلى <strong>الكليات الخمس (مقاصد الشريعة)</strong>: حفظ الدين، النفس، العقل، النسل، المال. واستحضار مفهوم <strong>إميل دوركايم</strong>: «إذا تكلم الضمير فينا فإن المجتمع هو الذي يتكلم»، حيث يظل القهر الجمعي (الإكراه الاجتماعي) قوياً في الجزائر.</p>
+          </div>
+          <div class="example-box">
+            <span class="tag-label tag-example">الاختبار التطبيقي والمثال</span>
+            <p id="ethic-example" style="margin: 0;"><strong>أمثلة:</strong> إعلان يشجع على المقامرة يمس حفظ المال والعقل؛ وإعلان في رمضان يحرص على الأسرة والتكافل لينسجم مع القيم. <span style="color:var(--tertiary);"><strong>للمراجعة (؟):</strong> مثال الأعراس الذي ذُكر أنه يتعارض مع الدين لكنه يمثل المجتمع.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AXIS 8 -->
+    <section id="axis-8" class="stack-lg reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">المحور 08</span>
+          <span class="dossier-meta">هندسة الجماهير • حروب الجيل الخامس • المدرسة النقدية • ترتيب الأجندة</span>
+        </div>
+        <button type="button" class="btn-review" data-axis="axis-8" aria-pressed="false" onclick="toggleAxisReviewed('axis-8')">
+          <i data-lucide="check-circle-2" style="width:16px;height:16px;" aria-hidden="true"></i>
+          <span>تحديد كمُراجَع</span>
+        </button>
+      </div>
+
+      <div>
+        <h2 class="section-title">هندسة الجماهير والسلطة: كيف يتحول الإعلان والبيانات إلى أداة توجيه وهيمنة؟</h2>
+        <p class="subhead">تقاطع حروب السرديات والمعرفة مع أجهزة الدولة الإيديولوجية وترتيب الأجندة ومزارع الإيكات في الفضاء الرقمي.</p>
+      </div>
+
+      <div class="figure-card card-wrapper stack-md">
+        <div class="figure-card-header">
+          <h3 class="card-title" style="margin:0;">خريطة السلطة والإعلام في الفضاء العمومي الرقمي</h3>
+          <span class="figure-kicker">مختبر تفاعلي 08</span>
+        </div>
+
+        <div class="pill-row">
+          <button type="button" class="btn btn-secondary btn-choice is-active" onclick="selectPowerConcept(0, this)">هندسة الجماهير وحروب الجيل 5</button>
+          <button type="button" class="btn btn-secondary btn-choice" onclick="selectPowerConcept(1, this)">ألتوسير وغرامشي (النقدية)</button>
+          <button type="button" class="btn btn-secondary btn-choice" onclick="selectPowerConcept(2, this)">ترتيب الأجندة (1972)</button>
+          <button type="button" class="btn btn-secondary btn-choice" onclick="selectPowerConcept(3, this)">الصحافة الجادة vs الصفراء</button>
+          <button type="button" class="btn btn-secondary btn-choice" onclick="selectPowerConcept(4, this)">مزارع الإيكات والهيمنة الرقمية</button>
+        </div>
+
+        <div class="adaptive-two">
+          <div class="aside-box" style="margin:0;">
+            <span class="index-num" id="power-num">الآلية 01</span>
+            <h4 id="power-title" style="margin: var(--space-xs) 0; color: var(--secondary);">هندسة الجماهير وحروب الجيل الخامس</h4>
+            <p id="power-desc" style="margin: 0;">توجيه الأفراد مستقبلاً عبر وسائل التواصل والبيانات ضمن حروب لا تقوم بالسلاح بل بالتأثير في الإدراك: <strong>الحروب المعرفية، حروب الوعي، حروب السرديات، وحروب تفسير المعنى</strong>.</p>
+          </div>
+          <div class="example-box">
+            <span class="tag-label tag-example">النماذج التطبيقية والمراجعة</span>
+            <p id="power-ex" style="margin: 0;"><strong>قضية كامبريدج أناليتيكا:</strong> استخدام بيانات ملايين مستخدمي فيسبوك لبناء ملفات نفسية وتوجيه رسائل سياسية وإعلانية. كما تنتشر حسابات منسقة تكرر الجملة نفسها بعد ساعة من الحدث لتصبح الرواية الأولى المتداولة (حرب سرديات).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AXIS 9 -->
+    <section id="axis-9" class="stack-lg reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">المحور 09</span>
+          <span class="dossier-meta">محاضرة <span class="mono-num">07/11/2026</span> • الذكاء الاصطناعي • الملكية الفكرية • التنميط</span>
+        </div>
+        <button type="button" class="btn-review" data-axis="axis-9" aria-pressed="false" onclick="toggleAxisReviewed('axis-9')">
+          <i data-lucide="check-circle-2" style="width:16px;height:16px;" aria-hidden="true"></i>
+          <span>تحديد كمُراجَع</span>
+        </button>
+      </div>
+
+      <div>
+        <h2 class="section-title">الذكاء الاصطناعي والملكية الفكرية: إشكالية القوالب الجاهزة والمسؤولية الجزائية</h2>
+        <p class="subhead">من النماذج اللغوية الضخمة (<bdi dir="ltr">LLM</bdi>) إلى الوكلاء الذاتيين (<bdi dir="ltr">AI Agents</bdi>): لمن تُنسب العوائد ومن يتحمل خطأ الإعلان المضلل؟</p>
+      </div>
+
+      <div class="equal-grid">
+        <div class="figure-card stack-md">
+          <div class="figure-card-header">
+            <h3 class="card-title" style="margin:0;">9.1 بين النموذج اللغوي (<bdi dir="ltr">LLM</bdi>) والوكيل الذكي (<bdi dir="ltr">Agent</bdi>)</h3>
+            <span class="figure-kicker">مفاهيم تقنية</span>
+          </div>
+          <ul class="list-clean">
+            <li><strong>النموذج اللغوي الضخم (<bdi dir="ltr">LLM — Large Language Model</bdi>):</strong> نظام يتعلم لغة الآلة، ويقوم تدريبه على نقل قواعد بيانات كبيرة مأخوذة من إنتاج أشخاص. (ملاحظة من الدفتر: ورد ترتيب الكلمات فيها <bdi dir="ltr">Languages / Machine / Learning</bdi>).</li>
+            <li><strong>الوكيل الذكي (<bdi dir="ltr">AI Agent</bdi>):</strong> ذكاء اصطناعي يتصرف ذاتياً وينفذ مهام باستقلالية نيابة عنك (مثال: وضع وكيل يروّج مبيعات كل من يرسل إليه بريداً إلكترونياً).</li>
+            <li><strong>القولبة والتنميط:</strong> القوالب الجاهزة التي يقدمها الذكاء الاصطناعي (خاصة في اللغة العربية) تعيد إنتاج الشكل نفسه بلا خصوصية أو تميّز، وتؤدي إلى أخذ الجميع من قالب واحد.</li>
+          </ul>
+        </div>
+
+        <div class="figure-card stack-md">
+          <div class="figure-card-header">
+            <h3 class="card-title" style="margin:0;">9.2 مصفوفة الملكية الفكرية والمسؤولية القانونية</h3>
+            <span class="figure-kicker">مختبر تفاعلي 09</span>
+          </div>
+
+          <div class="pill-row">
+            <button type="button" class="btn btn-secondary btn-choice is-active" onclick="selectAiCase('ip', this)">الملكية وسرقة الأفكار</button>
+            <button type="button" class="btn btn-secondary btn-choice" onclick="selectAiCase('liability', this)">مسؤولية الوكيل الذكي</button>
+            <button type="button" class="btn btn-secondary btn-choice" onclick="selectAiCase('law2023', this)">الإطار القانوني 2023</button>
+          </div>
+
+          <div class="aside-box" id="ai-case-box">
+            <h4 id="ai-case-title" style="margin: 0 0 var(--space-xs) 0; color: var(--secondary);">الاعتداء على الملكية الفكرية (المعلومة، الموسيقى، الصورة)</h4>
+            <p id="ai-case-desc" style="margin: 0;">عندما يُدرَّب النموذج على أعمال مبدعين وينتج ملصقاً بأسلوب رسام معروف: لمن تُنسب الفكرة؟ لمن تُنسب العوائد؟ وهل يُعد اعتداءً على حقوق الملكية وسرقة أفكار؟</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AXIS 10: REVIEW HUB -->
+    <section id="axis-10" class="stack-lg reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">المراجعة والتدريب</span>
+          <span class="dossier-meta">14 مصطلحاً • 10 أسئلة للمراجعة • 7 نقاط للتحقق مع الأستاذ</span>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="section-title">خلاصة المراجعة والتدريب للامتحان</h2>
+        <p class="subhead">بطاقات استذكار للمصطلحات، بنك أسئلة تفاعلي بإجابات مهيكلة من المحاضرات، وقائمة التحقق من النقاط غير الواضحة.</p>
+      </div>
+
+      <!-- 10.1 Flashcards & Searchable Glossary -->
+      <div class="figure-card card-wrapper stack-md">
+        <div class="figure-card-header">
+          <div>
+            <h3 class="card-title" style="margin:0;">10.1 بطاقات المصطلحات التفاعلية (<span class="mono-num">14</span> مصطلحاً)</h3>
+            <p class="dossier-meta" style="margin: var(--space-xs) 0 0 0;">اضغط على البطاقة لإظهار المعنى المختصر، أو ابحث مباشرة في الجدول أدناه.</p>
+          </div>
+          <span class="figure-kicker">بطاقة <span class="mono-num" id="fc-counter">1 / 14</span></span>
+        </div>
+
+        <div class="adaptive-two">
+          <div class="stack-md">
+            <div class="flashcard" tabindex="0" role="button" aria-pressed="false" id="flashcard-el" onclick="flipFlashcard()" onkeydown="handleFlashcardKey(event)">
+              <div>
+                <span class="index-num" id="fc-num">مصطلح 01</span>
+                <h4 id="fc-term" style="font-family: var(--font-headline); font-size: 1.75rem; margin: var(--space-sm) 0 0 0;">ثالوث الإشهار</h4>
+              </div>
+              <div id="fc-answer-wrap" hidden>
+                <p class="flashcard-answer" id="fc-meaning">اتصال إقناعي + غير شخصي + مدفوع، يتم عبر وسائل اتصالية.</p>
+              </div>
+              <span class="dossier-meta" id="fc-hint">اضغط لكشف التعريف المختصر</span>
+            </div>
+
+            <div class="pill-row">
+              <button type="button" class="btn btn-secondary" onclick="prevFlashcard()">السابق</button>
+              <button type="button" class="btn btn-primary" onclick="flipFlashcard()">كشف / إخفاء المعنى</button>
+              <button type="button" class="btn btn-secondary" onclick="nextFlashcard()">التالي</button>
+            </div>
+          </div>
+
+          <div class="stack-sm">
+            <div class="field-group">
+              <label for="glossary-search">ابحث في جدول المصطلحات:</label>
+              <input type="text" id="glossary-search" class="field-input" placeholder="اكتب مصطلحاً مثل: فقاعة، دوركايم، AIDA..." oninput="filterGlossary(this.value)">
+            </div>
+            <div class="table-wrap" style="max-height: 290px; overflow-y: auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>المصطلح</th>
+                    <th>المعنى المختصر</th>
+                  </tr>
+                </thead>
+                <tbody id="glossary-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10.2 10 Review Questions -->
+      <div class="figure-card stack-md">
+        <div class="figure-card-header">
+          <div>
+            <h3 class="card-title" style="margin:0;">10.2 أسئلة المراجعة العشرة</h3>
+            <p class="dossier-meta" style="margin: var(--space-xs) 0 0 0;">اختبر نفسك ذهنياً أولاً، ثم افتح عناصر الإجابة المستخلصة من المحاضرات.</p>
+          </div>
+          <span class="figure-kicker">تمت مراجعة <span class="mono-num" id="qa-done-count">0</span> / <span class="mono-num">10</span></span>
+        </div>
+        <div class="stack-sm" id="review-questions-list"></div>
+      </div>
+
+      <!-- 10.3 7 Verification Points -->
+      <div class="figure-card stack-md">
+        <div class="figure-card-header">
+          <div>
+            <h3 class="card-title" style="margin:0;">10.3 نقاط التحقق من أستاذك أو زملائك (<span class="mono-num">7</span> نقاط <span style="color:var(--tertiary);">؟</span>)</h3>
+            <p class="dossier-meta" style="margin: var(--space-xs) 0 0 0;">قائمة تفاعلية لتعليم النقاط التي لم تتضح من الخط في الدفتر عند مراجعتها في الحصة القادمة.</p>
+          </div>
+          <span class="figure-kicker">تم التحقق من <span class="mono-num" id="verify-done-count">0</span> / <span class="mono-num">7</span></span>
+        </div>
+        <div class="stack-sm" id="verify-checklist"></div>
+      </div>
+    </section>
+
+    <footer class="aside-box" style="margin-top: var(--space-md);">
+      <p style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);">
+        <strong>المصدر والموثوقية:</strong> هذا الدليل التفاعلي مبني حصرياً على نصوص المحاضرات والمذكرات المرفقة حول «الإشهار في البيئة الرقمية» (محاضرات <span class="mono-num">10/10</span>، <span class="mono-num">24/10</span>، <span class="mono-num">07/11</span>، <span class="mono-num">21/11</span>، و<span class="mono-num">05/12</span>). جميع التفاعلات وحالة التقدم تُحفظ محلياً عبر بيئة التطبيق.
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Data Arrays (backtick template literals for defensive JS)
+    const TRIAD_DATA = {
+      persuasive: {
+        title: `الركن الأول: اتصال إقناعي وإغرائي`,
+        text: `يستهدف إمالة الجمهور المستهدف وإقناعه عبر المزج بين الحجج العقلية (أرقام ومزايا) والاستمالات العاطفية (صورة وموسيقى) وصولاً إلى الاقتناع.`,
+        center: `سلعة • خدمة • فكرة`
+      },
+      impersonal: {
+        title: `الركن الثاني: غير شخصي`,
+        text: `لا يُوجَّه لشخص بعينه وجهاً لوجه بخلاف البيع الشخصي، بل يُمرَّر عبر تقنية ووسائل اتصالية رقمية إلى جماهير محددة أو واسعة.`,
+        center: `عبر وسائل وتقنيات رقمية`
+      },
+      paid: {
+        title: `الركن الثالث: مدفوع الأجر`,
+        text: `يدفع المعلن مقابلاً مالياً فيتحكم في مضمون الرسالة وموعدها ومكانها، بخلاف الإعلام المكتسب (التغطية الصحفية المجانية في العلاقات العامة).`,
+        center: `تحكم كامل للمعلن`
+      },
+      goods: {
+        title: `موضوع الإشهار (1): منتج أو سلعة مادية`,
+        text: `مثال من المحاضرة: إعلان عن هاتف جديد يجمع بين المزايا التقنية (عقلي) وجاذبية الصورة (عاطفي).`,
+        center: `مثال: هاتف جديد`
+      },
+      service: {
+        title: `موضوع الإشهار (2): خدمة`,
+        text: `مثال من المحاضرة: إعلان شركة تأمين أو إعلان شركة اتصالات عن عرض إنترنت.`,
+        center: `مثال: تأمين أو عرض إنترنت`
+      },
+      idea: {
+        title: `موضوع الإشهار (3): فكرة أو قيمة`,
+        text: `مثال من المحاضرة: حملة «لا للسرعة المفرطة» على فيسبوك أو حملة التلقيح ضد داء الكلب.`,
+        center: `مثال: لا للسرعة المفرطة`
+      }
+    };
+
+    const HISTORY_STEPS = [
+      {
+        title: `المرحلة 01 — الإشهار الشفهي والجذور القديمة`,
+        desc: `في الماضي كان البائع ينادي على سلعته في السوق (إشهار شفهي)، مع جذور تاريخية في الحضارات الإغريقية والرومانية والمصرية دون تنظير أكاديمي.`
+      },
+      {
+        title: `المرحلة 02 — الثورة الصناعية والصحافة المطبوعة`,
+        desc: `تضاعف الإنتاج الصناعي فاحتاج المنتجون لتصريفه بدعم الرأسمالية؛ فظهرت الإعلانات المطبوعة في الجرائد وتطور التسويق نحو خلق حاجات جديدة.`
+      },
+      {
+        title: `المرحلة 03 — عصر التلفزيون والانتشار الواسع`,
+        desc: `دخول الصوت والصورة المتحركة إلى البيوت للوصول إلى أوسع جمهور ممكن، مع ارتفاع تكلفة المساحات التلفزيونية.`
+      },
+      {
+        title: `المرحلة 04 — الهجرة إلى الواقع الافتراضي والهاتف`,
+        desc: `اليوم يظهر الإعلان في هاتفك بحسب ما بحثتَ عنه بفضل الخوارزميات؛ والمسار عبر كل المراحل واحد: البحث عن أوسع جمهور بأقل تكلفة.`
+      }
+    ];
+
+    const Z_STOPS = {
+      1: {
+        title: `المحطة 01: أعلى اليسار — تثبيت الشعار`,
+        body: `تبدأ حركة العين وفق نمط Z من أعلى اليسار نحو اليمين؛ لذا يُوضع الشعار في الأعلى لتسجيل الهوية البصرية للمعلن منذ اللحظة الأولى.`
+      },
+      2: {
+        title: `المحطة 02: أعلى اليمين — الخطاف البصري ثم القُطر`,
+        body: `تنتقل العين أفقياً إلى أعلى اليمين حيث عنوان العرض، ثم تنحدر قطرياً عبر منتصف الشاشة حيث توجد صورة المنتج الجاذبة.`
+      },
+      3: {
+        title: `المحطة 03: أسفل اليسار — السعر أو المعلومة الحاسمة`,
+        body: `يصل المسار القُطري إلى أسفل اليسار حيث يُعرض السعر أو العرض الترويجي بعد أن تعرف المستخدم على المنتج.`
+      },
+      4: {
+        title: `المحطة 04: أسفل اليمين — زر الفعل «اشترِ الآن»`,
+        body: `تنتهي حركة العين في الزاوية السفلية اليمنى؛ وهو الموضع المثالي لوضع زر الدعوة إلى الفعل («اشترِ الآن») لتحويل الانتباه إلى استجابة.`
+      }
+    };
+
+    const LIFECYCLE_STAGES = [
+      {
+        badge: `المرحلة 01`,
+        title: `الإطلاق (البداية): إعلان تشويقي ثم تعريفي (Teaser)`,
+        goal: `الهدف والشدة: التعريف بالمنتج عبر أكبر جهد إشهاري وترويجي متاح.`,
+        example: `مثال (مشروب جديد): «قريباً... نكهة لم تذقها» ثم الكشف عن النكهة الجديدة.`,
+        cx: 85, cy: 152
+      },
+      {
+        badge: `المرحلة 02`,
+        title: `النمو: إعلان إقناعي`,
+        goal: `الهدف والشدة: بناء الطلب والتفوق على المنافسين.`,
+        example: `مثال (مشروب جديد): عروض وتجارب مجانية وشهادات زبائن.`,
+        cx: 182, cy: 72
+      },
+      {
+        badge: `المرحلة 03`,
+        title: `النضج: إعلان تنافسي وتذكيري`,
+        goal: `الهدف والشدة: الحفاظ على الحصة السوقية أمام المنافسين.`,
+        example: `مثال (مشروب جديد): الترويج بسعر أو جودة أفضل، أو شعار «الأكثر مبيعاً هذا العام».`,
+        cx: 288, cy: 42
+      },
+      {
+        badge: `المرحلة 04`,
+        title: `الانحدار: إعلان تذكيري بأقل تكلفة`,
+        goal: `الهدف والشدة: تنخفض شدة الإشهار ويُكتفى بالتذكير بأقل تكلفة ممكنة.`,
+        example: `مثال (مشروب جديد): منشور بسيط أو تخفيضات التصفية.`,
+        cx: 388, cy: 95
+      }
+    ];
+
+    const AIDA_STEPS = [
+      {
+        tag: `المرحلة A1 • الانتباه (Attention)`,
+        title: `أول تحدٍ في البيئة الرقمية`,
+        desc: `يرتبط ببداية المستوى المعرفي وبكسر حاجز الازدحام اليومي للرسائل؛ ولفت الانتباه هو التحدي الأصعب في البداية.`,
+        example: `مثال إعلان السيارة: تلفت الصورة الإبداعية نظرك أثناء تصفح المنصة.`
+      },
+      {
+        tag: `المرحلة I2 • الاهتمام (Interest) — مستوى معرفي`,
+        title: `المستوى المعرفي (العقلي المنطقي)`,
+        desc: `يزوّد الإعلان المتلقي بمعلومات وحقائق عن الخصائص والمنافع فيتكوّن لديه إدراك معرفي بالمنتج.`,
+        example: `مثال إعلان السيارة: تتعرف على مزاياها التقنية واستهلاكها وأنظمة الأمان فيها.`
+      },
+      {
+        tag: `المرحلة D3 • الرغبة (Desire) — مستوى عاطفي`,
+        title: `المستوى العاطفي (الوجداني)`,
+        desc: `تعمل الاستمالات العاطفية على توليد ميل وجداني وإعجاب بالعلامة وصورتها الذهنية.`,
+        example: `مثال إعلان السيارة: تعجبك السيارة وتحب العلامة وصورتها الراقية.`
+      },
+      {
+        tag: `المرحلة A4 • الفعل (Action) — مستوى سلوكي`,
+        title: `المستوى السلوكي (صعوبة القياس)`,
+        desc: `يصعب قياس مستوى الفعل وفق نموذج AIDA لأن قرار الشراء يتأثر بعوامل خارج الإعلان (السعر، الظرف، الحاجة).`,
+        example: `مثال إعلان السيارة: بعد ثلاثة أشهر تزور الوكالة؛ الإعلان أسهم لكن لا يمكن عزل أثره وحده.`
+      }
+    ];
+
+    const APPEALS_DATA = {
+      rational: {
+        title: `الاستمالة العقلانية (المنطق والأرقام)`,
+        desc: `تخاطب العقل بالمواصفات والمقارنات السعرية والحقائق القابلة للتحقق.`,
+        ex: `مثال: «اشترك بسعر أقل بـ 30% من منافسك».`
+      },
+      emotional: {
+        title: `الاستمالة العاطفية (الأقوى في البيئة الرقمية)`,
+        desc: `الجمهور في البيئة الرقمية متجانس نسبياً بسبب غرف الصدى، ومنطق الخوارزميات يميل لإثارة العواطف؛ لذا يُركّز رقمياً على الجانب العاطفي.`,
+        ex: `مثال: إعلان عائلي في رمضان يربط العلامة التجارية بالدفء واللمة.`
+      },
+      fear: {
+        title: `استمالة التخويف (الوجدانية الوقائية)`,
+        desc: `تُستخدم لتنبيه المتلقي من خطر قائم لدفعه إلى سلوك وقائي، لكنها تُستعمل بحذر.`,
+        ex: `مثال: «لا تؤخّر تلقيح كلبك: داء الكلب قاتل».`
+      },
+      hybrid: {
+        title: `المزاوجة بين العاطفية والعقلية`,
+        desc: `توجد في أغلب الإشهارات لأنها تجمع بين الإغراء الوجداني والإقناع المنطقي معاً.`,
+        ex: `مثال إعلان مكمل غذائي للأطفال: مشهد عائلي دافئ (عاطفي) مع عبارة «غني بالحديد والفيتامينات» وأرقام الفوائد (عقلي).`
+      },
+      influencers: {
+        title: `الاستمالة عبر المؤثرين (جيل Z وجيل ألفا)`,
+        desc: `يتأثر جيل Z وجيل ألفا بالمؤثرين ويقلدونهم، ويثقون بالمؤثر الذي يتابعونه أكثر من الإعلان الرسمي.`,
+        ex: `مثال: مؤثر موثوق لدى المراهقين يقنعهم بالمنتج أسرع من الإعلان المؤسسي التقليدي.`
+      }
+    };
+
+    const TRUST_CASES = {
+      municipality: {
+        statusClass: `status-bad`,
+        statusText: `تعارض الإعلان مع الخبرة = سقوط الثقة`,
+        title: `خدمات البلدية ومنشوراتها الرقمية`,
+        desc: `تقدم البلدية خدمات معينة وتنشر عنها؛ لكن المواطن لا يصدّق ما تنشره له إذا كانت لديه خبرة مباشرة وتجربة سيئة مع خدماتها الواقعية.`
+      },
+      restaurant: {
+        statusClass: `status-bad`,
+        statusText: `الوعد الإعلاني لا يعوّض التجربة السيئة`,
+        title: `مطعم يرفع شعار «خدمة سريعة»`,
+        desc: `إعلان «خدمة سريعة» لا ينفع ولا يقنع الزبون إذا انتظر ساعة كاملة للحصول على طلبه؛ فالتجربة المباشرة هي التي تحكم.`
+      },
+      toyota: {
+        statusClass: `status-ok`,
+        statusText: `استثمار الأزمة لإعادة بناء الثقة`,
+        title: `مثال Toyota (استدعاء السيارات والتعويض)`,
+        desc: `عند اكتشاف خلل في سياراتها (أزمات التسارع غير المقصود في 2009 و2010 للمراجعة ؟)، استدعت الشركة ملايين السيارات وأصلحتها مجاناً وعوّضت أصحابها. ورغم انتقاد بطء الاستجابة أولاً، صار الاستدعاء والإصلاح المجاني نموذجاً لحماية الثقة.`
+      }
+    };
+
+    const CAMPAIGN_STEPS = [
+      {
+        num: `الخطوة 01`,
+        title: `المذكرة (Brief): الهدف والميزانية والعائد`,
+        text: `تحديد الهدف الرئيسي للحملة، الميزانية المتاحة، والعائد المتوقع قبل التصميم والتنفيذ.`,
+        ex: `في حملة العصير المحلي (3 أسابيع): تحديد هدف 5,000 زيارة ومئة طلب بميزانية محددة.`
+      },
+      {
+        num: `الخطوة 02`,
+        title: `التخطيط: الجدول والمهام والأقنية`,
+        text: `وضع الجدول الزمني، توزيع مهام الفريق وموارده، واختيار الأقنية الرقمية بناءً على الهدف والجمهور والرسائل والميزانية.`,
+        ex: `في حملة العصير المحلي: اختيار فيسبوك وإنستغرام لمدة 3 أسابيع.`
+      },
+      {
+        num: `الخطوة 03`,
+        title: `التنفيذ: السيناريو والتصميم والإطلاق`,
+        text: `إعداد رسائل إبداعية (سيناريو) وتصميم ذكي بمؤثرات بصرية وصوتية (مونتاج) ثم إطلاق الحملة.`,
+        ex: `في حملة العصير المحلي: فيديو بسيط من 20 ثانية يظهر عامل بستان يقطف الفاكهة مع شعار واحد ثابت.`
+      },
+      {
+        num: `الخطوة 04`,
+        title: `المتابعة: مؤشرات الأداء الرئيسية (KPIs)`,
+        text: `قياس مدى نجاح الحملة عبر مؤشرات الأداء مثل نمو الإيرادات وعدد الزيارات والطلبات.`,
+        ex: `في حملة العصير المحلي: التحقق من بلوغ 5,000 زيارة و100 طلب والتزام الإفصاح بأن المنشور إعلان.`
+      }
+    ];
+
+    const ETHICS_LIST = [
+      {
+        num: `المبدأ 01`,
+        title: `احترام قيم المجتمع (الكليات الخمس والقهر الجمعي)`,
+        notes: `الرجوع إلى الكليات الخمس (مقاصد الشريعة): حفظ الدين، النفس، العقل، النسل، المال. واستحضار قول إميل دوركايم: «إذا تكلم الضمير فينا فإن المجتمع هو الذي يتكلم»، وفي الجزائر يظل القهر الجمعي (الإكراه الاجتماعي) قوياً، والتصميم الإشهاري لا يخضع للمنطق العقلي وحده.`,
+        example: `إعلان المقامرة يمس حفظ المال والعقل؛ وإعلانات رمضان تلتزم بقيم الأسرة والتكافل تجنباً للمقاطعة. للمراجعة (؟): مثال الأعراس الذي يتعارض مع الدين لكنه يمثل المجتمع.`
+      },
+      {
+        num: `المبدأ 02`,
+        title: `تحديد هوية المعلن`,
+        notes: `يجب أن يعرف المتلقي بوضوح من يقف وراء الرسالة الإشهارية، وهو مبدأ يزداد أهمية مع تسويق المؤثرين عبر المنصات.`,
+        example: `مؤثر يمدح منتجاً ويقول «اشتريته بمالي» بينما هو في الحقيقة إعلان أو شراكة مدفوعة: إخلال صريح بمبدأ تحديد هوية المعلن وبالشفافية.`
+      },
+      {
+        num: `المبدأ 03`,
+        title: `الشفافية (عدم التضليل)`,
+        notes: `تقتضي الشفافية أن يذكر المشتهرون المميزات الموجودة فعلاً في المنتج دون غيرها. والتضليل ممنوع قانوناً ويعرّض صاحبه لرفع دعوى قضائية ومتابعة قانونية.`,
+        example: `مكمل غذائي يعلن أنه «يعالج السكري» دون إثبات علمي: إشهار مضلل يعرّض المعلن للمتابعة القضائية.`
+      },
+      {
+        num: `المبدأ 04`,
+        title: `المصداقية`,
+        notes: `المصداقية ضرورية لأنها تؤثر مباشرة على ديمومة العملية الاتصالية للمؤسسة واستمرار علاقتها بالجمهور.`,
+        example: `شركة وعدت بتوصيل الطلبات خلال 24 ساعة ثم أخلفت مراراً: تتراجع الثقة فيها فلا ينفعها حتى إعلانها الصادق لاحقاً.`
+      },
+      {
+        num: `المبدأ 05`,
+        title: `الخصوصية وحماية القُصّر`,
+        notes: `بما أن الاستهداف الدقيق يرتبط بالبيانات وفقاعات الترشيح، تبرز قضية حماية بيانات المستخدمين، وفرض حماية خاصة للأطفال كحجب المواقع والمنصات عن الأطفال دون 16 سنة.`,
+        example: `تطبيق ألعاب للأطفال يجمع موقعهم الجغرافي ويستهدفهم بإعلانات يعد مخالفة لخصوصية القاصرين. (إثراء للتحقق للامتحان: قرار أستراليا منع حسابات من هم دون 16 عاماً بدءاً من ديسمبر 2025).`
+      }
+    ];
+
+    const POWER_CONCEPTS = [
+      {
+        num: `الآلية 01`,
+        title: `هندسة الجماهير وحروب الجيل الخامس`,
+        desc: `هندسة الجماهير عبر وسائل التواصل الحالية لتوجيه الأفراد مستقبلاً. وترتبط بحروب الجيل الخامس التي تستهدف الإدراك لا السلاح: الحروب المعرفية، حروب الوعي، حروب السرديات، وحروب تفسير المعنى.`,
+        ex: `قضية كامبريدج أناليتيكا (بناء ملفات نفسية من بيانات فيسبوك لتوجيه الرسائل)، والحسابات المنسقة التي تنشر الجملة نفسها بعد ساعة من الحدث لتصبح الرواية الأولى المتداولة (حرب سرديات).`
+      },
+      {
+        num: `الآلية 02`,
+        title: `المدرسة النقدية: ألتوسير وغرامشي`,
+        desc: `يتحدث لويس ألتوسير عن الأجهزة الإيديولوجية للدولة (المدرسة، الإعلام، الدين والتقاليد، العائلة) بوصفها أدوات تقولب المجتمع وتعبر عن الهيمنة، مع طرح السؤال النقدي: هل الإعلام «رسالي» أم «تجاري»؟ (؟) وتضيف القراءة النقدية مفهوم الهيمنة الثقافية عند غرامشي.`,
+        ex: `إعلانات تكرر أن السعادة تساوي امتلاك أحدث هاتف، فتتحول هذه الصورة الاستهلاكية مع التكرار إلى «بديهية» اجتماعية تخدم منظومة اقتصادية قائمة.`
+      },
+      {
+        num: `الآلية 03`,
+        title: `نظرية ترتيب أجندة الإعلام (ماكومبس وشو 1972)`,
+        desc: `الخبر يُطرح في وقت وسياق معينين، والإعلام قد لا يحدد للناس ماذا يفكرون، لكنه يحدد لهم في ماذا يفكرون وكيف، فتتشكل أجندة وسائل الإعلام.`,
+        ex: `إذا غطت القنوات حدثاً رياضياً أسبوعاً كاملاً صار حديث الناس وتراجعت قضايا أخرى مهمة. للمراجعة (؟): تفاصيل مثال احتفال الجزائريين وفرحتهم.`
+      },
+      {
+        num: `الآلية 04`,
+        title: `الصحافة الجادة مقابل الصحافة الصفراء`,
+        desc: `تفرقة بين الصحافة الجادة (النخبوية الموجَّهة) والصحافة الصفراء (المائعة). في الماضي كنا نبحث عن الجمهور، أما الآن في الإعلام التجاري فنبحث عما يجذب الجمهور وتُنتج المحتويات حسب ما يبحث عنه المجتمع.`,
+        ex: `عنوان مثير مثل «لن تصدّق ما حدث!» يجلب نقرات أكثر من تحقيق صحفي دقيق، فتميل المنصات التجارية نحو الإثارة.`
+      },
+      {
+        num: `الآلية 05`,
+        title: `هيمنة الفضاء العمومي الرقمي ومزارع الإيكات`,
+        desc: `في الفضاء الرقمي يسهل لفت الانتباه عبر قضايا تنال التوصية والمحاكاة (التقليد)، مع انتشار شراء الإعجابات والتعليقات (مزارع الإيكات والمتابعين المزيفين) لرفع التفاعل وتضليل الجمهور.`,
+        ex: `منشور عادي يحصل على 10 آلاف إعجاب من حسابات مشتراة، فتظهره الخوارزمية للناس على أنه «رائج» فيصدقونه.`
+      }
+    ];
+
+    const AI_CASES = {
+      ip: {
+        title: `الاعتداء على الملكية الفكرية وسرقة الأفكار`,
+        desc: `الذكاء الاصطناعي يتدرب على قواعد بيانات مأخوذة من أعمال أشخاص (معلومة، موسيقى، صورة). إذا ولّدت أداة ملصقاً بأسلوب رسام معروف: لمن تُنسب الفكرة؟ لمن تُنسب العوائد؟ وهنا تقع مشكلة سرقة الأفكار والتعدي على حقوق الملكية الفكرية.`
+      },
+      liability: {
+        title: `المسؤولية الجزائية عن أخطاء الوكيل الذكي (AI Agent)`,
+        desc: `عندما ينفذ وكيل ذكي مهام باستقلالية (مثل إرسال رسائل ترويجية أو نشر إعلان مضلل دون مراجعة بشرية)، تبرز إشكالية تحديد المسؤول جزائياً وقانونياً: هل يُسأل المبرمج، أم المعلن، أم الشركة المطوّرة؟`
+      },
+      law2023: {
+        title: `الإطار القانوني لضبط العلاقات التجارية والسمعي البصري (2023)`,
+        desc: `أشارت المحاضرة إلى قانون سنة 2023 الذي يضبط العلاقات التجارية والنشاط السمعي البصري. إثراء للمراجعة (؟): التحقق من أستاذك حول المقصود تحديداً بين القانون العضوي للإعلام أو القانون المتعلق بالنشاط السمعي البصري الصادرين في 2023.`
+      }
+    };
+
+    const GLOSSARY_TERMS = [
+      { term: `ثالوث الإشهار`, def: `اتصال إقناعي + غير شخصي + مدفوع` },
+      { term: `فقاعة الترشيح`, def: `عزل المستخدم في محتوى يشبه اهتماماته (إيلي باريزر)` },
+      { term: `التخصيص (الشخصنة)`, def: `تكييف الإعلان مع كل فرد حسب بياناته وبحثه` },
+      { term: `نموذج AIDA`, def: `انتباه (Attention)، اهتمام (Interest)، رغبة (Desire)، فعل (Action)` },
+      { term: `المحور الإشهاري`, def: `الفكرة المركزية أو الوعد الذي تدور حوله الحملة كلها` },
+      { term: `الخبرة المباشرة`, def: `تجربة المستهلك الشخصية الفعلية مع المنتج أو الخدمة` },
+      { term: `مقاصد الشريعة الخمس`, def: `حفظ الدين، النفس، العقل، النسل، المال` },
+      { term: `القهر الجمعي`, def: `إكراه المجتمع للفرد على قيمه وظواهره الاجتماعية (دوركايم)` },
+      { term: `هندسة الجماهير`, def: `توجيه الرأي والسلوك عبر البيانات والمنصات الرقمية` },
+      { term: `ترتيب الأجندة`, def: `الإعلام يحدد للجمهور في ماذا يفكر (ماكومبس وشو 1972)` },
+      { term: `مزارع الإيكات`, def: `تفاعلات وإعجابات ومتابعون مشترون أو مزيفون للتضليل` },
+      { term: `LLM`, def: `نموذج لغوي ضخم (Large Language Model) يتعلم من بيانات بشرية ضخمة` },
+      { term: `الوكيل (AI Agent)`, def: `ذكاء اصطناعي ينفذ مهام باستقلالية نيابة عنك` },
+      { term: `التنميط (القولبة)`, def: `تكرار القالب الجاهز نفسه بلا تميّز أو خصوصية إبداعية` }
+    ];
+
+    const REVIEW_QUESTIONS = [
+      {
+        q: `1. عرّف الإشهار واشرح ثالوثه بمثال.`,
+        a: `الإشهار الرقمي هو اتصال إقناعي وإغرائي يُمارَس في البيئة الرقمية (وجوده افتراضي لا مادي) لتمرير رسائل عبر تقنية معينة وصولاً إلى اقتناع الجمهور بسلعة أو خدمة أو فكرة. ثالوثه: (1) إقناعي، (2) غير شخصي (ليس وجهاً لوجه)، (3) مدفوع (يميزه عن الإعلام المكتسب). مثال: إعلان مدفوع لهاتف جديد أو حملة «لا للسرعة المفرطة».`
+      },
+      {
+        q: `2. اذكر خصائص الإشهار في البيئة الرقمية، وكيف تؤثر فقاعات الترشيح فيه؟`,
+        a: `الخصائص السبع: الاستهداف الدقيق، التفاعلية الفورية، تعدد الوسائط، المرونة وقابلية التعديل، التخصيص (الشخصنة)، قابلية التقييم، والاعتماد على الذكاء الاصطناعي (وإشكالية التنميط). وتعمل فقاعات الترشيح (إيلي باريزر) على عزل المستخدم في محتوى يطابق اهتماماته عبر الخوارزميات، فتجعل كل فرد يرى إعلاناً مخصصاً له وتجعل الجمهور أكثر تجانساً وسهولة في الاستهداف.`
+      },
+      {
+        q: `3. كيف يتغير نوع الإشهار بتغير مرحلة المنتج؟`,
+        a: `في الإطلاق: تشويقي ثم تعريفي (Teaser) بأكبر شدة ترويجية؛ في النمو: إقناعي لبناء الطلب والتفوق (عروض وشهادات)؛ في النضج: تنافسي وتذكيري للحفاظ على الحصة؛ في الانحدار: تذكيري بأقل تكلفة كمنشور بسيط أو تخفيضات تصفية.`
+      },
+      {
+        q: `4. ما المقصود بمستويات التأثير الثلاثة؟ ولماذا يُركَّز على الاستمالة العاطفية رقمياً؟`,
+        a: `مستويات التأثير: معرفي (عقلي منطقي)، عاطفي (وجداني)، وسلوكي (الفعل). ويُركَّز على الاستمالات العاطفية رقمياً لأن الجمهور في البيئة الرقمية متجانس نسبياً داخل غرف الصدى، ولأن منطق الخوارزميات ومنصات التواصل مبني على إثارة العواطف، مع المزاوجة غالباً بين العاطفة والعقل.`
+      },
+      {
+        q: `5. اشرح أخلاقيات الإشهار الخمس بمثال لكل منها.`,
+        a: `(1) احترام قيم المجتمع (مقاصد الشريعة الخمس والقهر الجمعي عند دوركايم: تجنب المقامرة ومراعاة قيم رمضان)؛ (2) تحديد هوية المعلن (إفصاح المؤثر عن الشراكة المدفوعة)؛ (3) الشفافية وعدم التضليل (مكمل يدعي علاج السكري يعرض للمتابعة القضائية)؛ (4) المصداقية (الوفاء بوعد التوصيل خلال 24 ساعة)؛ (5) الخصوصية (منع تتبع موقع الأطفال في تطبيقات الألعاب).`
+      },
+      {
+        q: `6. ما العلاقة بين الخصوصية والاستهداف الدقيق؟`,
+        a: `يقوم الاستهداف الدقيق على جمع بيانات المستخدمين واهتماماتهم وسجل بحثهم لتشغيل الخوارزميات وفقاعات الترشيح، مما يضع خصوصية البيانات وحماية القُصّر (مثل منع تتبع الأطفال أو حجب المنصات دون 16 سنة) في صلب التحدي الأخلاقي والقانوني.`
+      },
+      {
+        q: `7. اشرح هندسة الجماهير وحروب الجيل الخامس بمثال.`,
+        a: `هندسة الجماهير هي توجيه الأفراد والرأي العام عبر البيانات والمنصات الرقمية ضمن حروب الجيل الخامس (الحروب المعرفية، الوعي، السرديات، وتفسير المعنى). مثال: قضية كامبريدج أناليتيكا لبناء ملفات نفسية من فيسبوك، أو الحسابات المنسقة التي تفرض رواية موحدة بعد ساعة من وقوع الحدث.`
+      },
+      {
+        q: `8. كيف يخدم الإشهار منظومة الهيمنة في القراءة النقدية؟`,
+        a: `انطلاقاً من الأجهزة الإيديولوجية للدولة عند ألتوسير والهيمنة الثقافية عند غرامشي، قد يروّج الإشهار لنمط استهلاك واحد (مثل ربط السعادة بامتلاك أحدث هاتف) ويجعله بديهية اجتماعية طبيعية، مما يرسّخ المنظومة الاقتصادية القائمة، فضلاً عن تأثير المستشهرين في الخط الافتتاحي للإعلام التجاري.`
+      },
+      {
+        q: `9. ما إشكاليات الملكية الفكرية والتنميط مع الذكاء الاصطناعي؟`,
+        a: `إشكالية التنميط (القولبة): تكرار القوالب الجاهزة خاصة في العربية مما يُفقد الإعلانات خصوصيتها وإبداعها (مثل 10 شعارات متشابهة لمطاعم). وإشكالية الملكية الفكرية: التدريب على بيانات وإبداعات الآخرين يثير تساؤل نسب الفكرة والعوائد وحدوث سرقة الأفكار (مثل توليد ملصق بأسلوب رسام معروف).`
+      },
+      {
+        q: `10. من يتحمل المسؤولية إذا نشر وكيل ذكي إعلاناً مضللاً؟`,
+        a: `تطرح المحاضرة هذه الإشكالية بوصفها معضلة قانونية وأخلاقية مع ظهور الوكيل الذاتي (AI Agent) الذي ينشر ويروّج دون مراجعة بشرية: تتوزع تساؤلات المسؤولية الجزائية بين المبرمج، والمعلن صاحب الحملة، والشركة المطوّرة للوكيل، وتخضع للضوابط القانونية (مثل قوانين 2023 للإعلام والتجارة).`
+      }
+    ];
+
+    const VERIFY_ITEMS = [
+      { id: `v1`, text: `معنى مصطلح «أرومة» والمصطلح اللاتيني (ARDMA) المكتوب بجانبه في درس المرونة ودورة حياة المنتج.` },
+      { id: `v2`, text: `تفاصيل مثال قناة «الجزيرة» وشعارها في مرحلة الانحدار والترويج عبر وسائل جديدة.` },
+      { id: `v3`, text: `التفاصيل الدقيقة لمثال منصة Netflix وقطع التعامل بعد حادثة ضرب الزوجة علناً.` },
+      { id: `v4`, text: `السياق الدقيق لمثال الصين في الاستمالات العقلية.` },
+      { id: `v5`, text: `مثال الأعراس في محور احترام قيم المجتمع (يتعارض مع الدين لكنه يمثل المجتمع).` },
+      { id: `v6`, text: `اسم القانون المقصود بسنة 2023 (القانون العضوي للإعلام أم قانون النشاط السمعي البصري أم ضبط العلاقات التجارية).` },
+      { id: `v7`, text: `تفاصيل مثال احتفال الجزائريين وفرحتهم في درس ترتيب أجندة الإعلام.` }
+    ];
+
+    // App State
+    let appState = {
+      reviewedAxes: [],
+      reviewedQuestions: [],
+      checkedVerifyItems: [],
+      fcIndex: 0
+    };
+    let currentZStop = 1;
+    let fcFlipped = false;
+    const expandedQaSet = new Set();
+
+    // Lifecycle & Persistence
+    async function initApp() {
+      renderGlossary(``);
+      renderReviewQuestions();
+      renderVerifyChecklist();
+      updateFlashcardUI();
+      updateAdMetrics();
+      updateFrequencySim(5);
+      setupRevealObserver();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState.reviewedAxes = Array.isArray(saved.reviewedAxes) ? saved.reviewedAxes : [];
+            appState.reviewedQuestions = Array.isArray(saved.reviewedQuestions) ? saved.reviewedQuestions : [];
+            appState.checkedVerifyItems = Array.isArray(saved.checkedVerifyItems) ? saved.checkedVerifyItems : [];
+            appState.fcIndex = typeof saved.fcIndex === 'number' ? Math.max(0, Math.min(GLOSSARY_TERMS.length - 1, saved.fcIndex)) : 0;
+            applyRestoredState();
+          }
+        } catch (err) {
+          // Graceful fallback if host returns null or throws
+        }
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            reviewedAxes: appState.reviewedAxes,
+            reviewedQuestions: appState.reviewedQuestions,
+            checkedVerifyItems: appState.checkedVerifyItems,
+            fcIndex: appState.fcIndex
+          });
+        } catch (err) {
+          // Ignore transient host storage errors
+        }
+      }
+    }
+
+    function applyRestoredState() {
+      // Axes
+      const buttons = document.querySelectorAll('.btn-review[data-axis]');
+      buttons.forEach((btn) => {
+        const axisId = btn.getAttribute('data-axis');
+        const done = appState.reviewedAxes.includes(axisId);
+        btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+        const span = btn.querySelector('span');
+        if (span) span.textContent = done ? 'تمت المراجعة' : 'تحديد كمُراجَع';
+        const navLink = document.getElementById('nav-' + axisId);
+        if (navLink) navLink.classList.toggle('is-done', done);
+      });
+      updateProgressBar();
+
+      // Review Questions
+      renderReviewQuestions();
+
+      // Verify Checklist
+      renderVerifyChecklist();
+
+      // Flashcard
+      fcFlipped = false;
+      updateFlashcardUI();
+    }
+
+    function updateProgressBar() {
+      const count = appState.reviewedAxes.length;
+      const countEl = document.getElementById('reviewed-count');
+      if (countEl) countEl.textContent = String(count);
+
+      const bar = document.getElementById('study-progressbar');
+      const fill = document.getElementById('study-progress-fill');
+      if (bar) bar.setAttribute('aria-valuenow', String(count));
+      if (fill) fill.style.width = String(Math.round((count / 9) * 100)) + '%';
+    }
+
+    function toggleAxisReviewed(axisId) {
+      const idx = appState.reviewedAxes.indexOf(axisId);
+      if (idx === -1) {
+        appState.reviewedAxes.push(axisId);
+      } else {
+        appState.reviewedAxes.splice(idx, 1);
+      }
+      applyRestoredState();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'اضغط مجدداً لتأكيد المسح';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'إعادة ضبط التقدم';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'إعادة ضبط التقدم';
+      appState = { reviewedAxes: [], reviewedQuestions: [], checkedVerifyItems: [], fcIndex: 0 };
+      applyRestoredState();
+      persistState();
+    }
+
+    // Helper for button active states in a pill row
+    function setButtonGroupActive(btn) {
+      if (!btn || !btn.parentElement) return;
+      const siblings = btn.parentElement.querySelectorAll('.btn-choice');
+      siblings.forEach((el) => el.classList.remove('is-active'));
+      btn.classList.add('is-active');
+    }
+
+    // Axis 1: Triad & History
+    function selectTriadItem(key, btn) {
+      setButtonGroupActive(btn);
+      const data = TRIAD_DATA[key];
+      if (!data) return;
+      const titleEl = document.getElementById('triad-detail-title');
+      const textEl = document.getElementById('triad-detail-text');
+      const centerEl = document.getElementById('triad-center-label');
+      if (titleEl) titleEl.textContent = data.title;
+      if (textEl) textEl.textContent = data.text;
+      if (centerEl) centerEl.textContent = data.center;
+
+      const nodeIds = ['persuasive', 'impersonal', 'paid'];
+      nodeIds.forEach((id) => {
+        const node = document.getElementById('triad-node-' + id);
+        if (node) {
+          node.setAttribute('fill', id === key ? 'var(--primary-container)' : 'var(--surface-container-low)');
+        }
+      });
+    }
+
+    function selectHistoryStep(idx, btn) {
+      setButtonGroupActive(btn);
+      const item = HISTORY_STEPS[idx];
+      if (!item) return;
+      const t = document.getElementById('history-title');
+      const d = document.getElementById('history-desc');
+      if (t) t.textContent = item.title;
+      if (d) d.textContent = item.desc;
+    }
+
+    // Axis 2: Z-Pattern & Features Table
+    function selectZStop(stopNum) {
+      currentZStop = stopNum;
+      for (let i = 1; i <= 4; i++) {
+        const zone = document.getElementById('z-stop-' + i);
+        if (zone) zone.classList.toggle('is-active', i === stopNum);
+      }
+      const info = Z_STOPS[stopNum];
+      if (!info) return;
+      const t = document.getElementById('z-explain-title');
+      const b = document.getElementById('z-explain-body');
+      if (t) t.textContent = info.title;
+      if (b) b.textContent = info.body;
+    }
+
+    function cycleZStop() {
+      const next = currentZStop >= 4 ? 1 : currentZStop + 1;
+      selectZStop(next);
+    }
+
+    function filterFeatures(category, btn) {
+      setButtonGroupActive(btn);
+      const rows = document.querySelectorAll('#features-table-body tr');
+      rows.forEach((row) => {
+        const cat = row.getAttribute('data-cat');
+        row.style.display = (category === 'all' || cat === category) ? '' : 'none';
+      });
+    }
+
+    // Axis 3: Lifecycle & Ad Metrics
+    function selectLifecycleStage(idx) {
+      const stage = LIFECYCLE_STAGES[idx];
+      if (!stage) return;
+
+      for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById('lc-dot-' + i);
+        if (dot) {
+          dot.setAttribute('fill', i === idx ? 'var(--primary-container)' : 'var(--surface-container-low)');
+          dot.setAttribute('r', i === idx ? '10' : '8');
+          dot.setAttribute('stroke', i === idx ? 'var(--outline)' : 'var(--data-1)');
+        }
+        const btn = document.getElementById('lc-btn-' + i);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+      }
+
+      const b = document.getElementById('lc-badge');
+      const t = document.getElementById('lc-title');
+      const g = document.getElementById('lc-goal');
+      const e = document.getElementById('lc-example');
+      if (b) b.textContent = stage.badge;
+      if (t) t.textContent = stage.title;
+      if (g) g.textContent = stage.goal;
+      if (e) e.textContent = stage.example;
+    }
+
+    function updateAdMetrics() {
+      const impEl = document.getElementById('calc-impressions');
+      const clkEl = document.getElementById('calc-clicks');
+      const cnvEl = document.getElementById('calc-conversions');
+      if (!impEl || !clkEl || !cnvEl) return;
+
+      const imp = Math.max(1, Number(impEl.value) || 0);
+      const clk = Math.max(0, Number(clkEl.value) || 0);
+      const cnv = Math.max(0, Number(cnvEl.value) || 0);
+
+      const ctr = (clk / imp) * 100;
+      const convFromClick = clk > 0 ? (cnv / clk) * 100 : 0;
+      const convTotal = (cnv / imp) * 100;
+
+      const outCtr = document.getElementById('out-ctr');
+      const outConv = document.getElementById('out-conv');
+      const outTot = document.getElementById('out-total-conv');
+      if (outCtr) outCtr.textContent = ctr.toFixed(2) + '%';
+      if (outConv) outConv.textContent = convFromClick.toFixed(1) + '%';
+      if (outTot) outTot.textContent = convTotal.toFixed(2) + '%';
+    }
+
+    // Axis 4: AIDA & Appeals
+    function selectAidaStep(idx, btn) {
+      setButtonGroupActive(btn);
+      const step = AIDA_STEPS[idx];
+      if (!step) return;
+      const tag = document.getElementById('aida-stage-tag');
+      const title = document.getElementById('aida-stage-title');
+      const desc = document.getElementById('aida-stage-desc');
+      const ex = document.getElementById('aida-stage-example');
+      if (tag) tag.textContent = step.tag;
+      if (title) title.textContent = step.title;
+      if (desc) desc.textContent = step.desc;
+      if (ex) ex.textContent = step.example;
+    }
+
+    function selectAppeal(key, btn) {
+      setButtonGroupActive(btn);
+      const data = APPEALS_DATA[key];
+      if (!data) return;
+      const t = document.getElementById('appeal-title');
+      const d = document.getElementById('appeal-desc');
+      const e = document.getElementById('appeal-ex');
+      if (t) t.textContent = data.title;
+      if (d) d.textContent = data.desc;
+      if (e) e.textContent = data.ex;
+    }
+
+    // Axis 5: Trust Cases
+    function selectTrustCase(key, btn) {
+      setButtonGroupActive(btn);
+      const c = TRUST_CASES[key];
+      if (!c) return;
+      const st = document.getElementById('trust-status');
+      const t = document.getElementById('trust-title');
+      const d = document.getElementById('trust-desc');
+      if (st) {
+        st.className = 'status-badge ' + c.statusClass;
+        st.textContent = c.statusText;
+      }
+      if (t) t.textContent = c.title;
+      if (d) d.textContent = c.desc;
+    }
+
+    // Axis 6: Campaign Steps & Frequency Sim
+    function selectCampaignStep(idx, btn) {
+      setButtonGroupActive(btn);
+      const s = CAMPAIGN_STEPS[idx];
+      if (!s) return;
+      const n = document.getElementById('camp-step-num');
+      const t = document.getElementById('camp-step-title');
+      const tx = document.getElementById('camp-step-text');
+      const ex = document.getElementById('camp-step-ex');
+      if (n) n.textContent = s.num;
+      if (t) t.textContent = s.title;
+      if (tx) tx.textContent = s.text;
+      if (ex) ex.textContent = s.ex;
+    }
+
+    function setFrequencyPreset(val) {
+      const slider = document.getElementById('freq-slider');
+      if (slider) slider.value = String(val);
+      updateFrequencySim(val);
+    }
+
+    function updateFrequencySim(rawVal) {
+      const val = Math.max(1, Math.min(30, Number(rawVal) || 1));
+      const disp = document.getElementById('freq-display');
+      if (disp) disp.textContent = String(val);
+
+      const badge = document.getElementById('freq-badge');
+      const title = document.getElementById('freq-title');
+      const desc = document.getElementById('freq-desc');
+
+      if (val < 3) {
+        if (badge) { badge.className = 'status-badge status-warn'; badge.textContent = `أقل من النطاق الفعال (1–2 مرة)`; }
+        if (title) title.textContent = `ظهور غير كافٍ — احتمال النسيان مرتفع`;
+        if (desc) desc.textContent = `إعلان ظهر لك مرة واحدة غالباً ما تنساه بسرعة وسط زحام الرسائل اليومية؛ لم يكتمل الأثر التراكمي بعد.`;
+      } else if (val <= 7) {
+        if (badge) { badge.className = 'status-badge status-ok'; badge.textContent = `النطاق الذهبي: 3 إلى 7 مرات ظهور`; }
+        if (title) title.textContent = `تأثير تراكمي إيجابي وتذكّر فعّال`;
+        if (desc) desc.textContent = `عند ${val} مرات ظهور تتعزز الذاكرة الذهنية بالرسالة الإشهارية (مثال المحاضرة: 5 مرات تتذكره) دون إرهاق المتلقي.`;
+      } else {
+        if (badge) { badge.className = 'status-badge status-bad'; badge.textContent = `تجاوز الحد: إشباع وملل (${val} مرة)`; }
+        if (title) title.textContent = `إفراط في التكرار يولد الملل والانزعاج`;
+        if (desc) desc.textContent = `الإفراط في التكرار يولّد الإشباع والملل؛ وعند بلوغ 30 مرة في اليوم ينزعج المتلقي من الإعلان والعلامة معاً.`;
+      }
+
+      // Position dot along the SVG curve (x from 45 to 385)
+      const x = 45 + ((val - 1) / 29) * 340;
+      let y;
+      if (val <= 5) {
+        y = 165 - ((val - 1) / 4) * 109; // rises from 165 to 56
+      } else if (val <= 7) {
+        y = 56 - ((val - 5) / 2) * 4; // peaks around 52
+      } else {
+        y = 52 + ((val - 7) / 23) * 113; // declines to 165
+      }
+
+      const guide = document.getElementById('freq-guide-line');
+      const dot = document.getElementById('freq-dot');
+      if (guide) { guide.setAttribute('x1', x.toFixed(1)); guide.setAttribute('x2', x.toFixed(1)); }
+      if (dot) { dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', y.toFixed(1)); }
+    }
+
+    // Axis 7: Ethics
+    function selectEthic(idx, btn) {
+      setButtonGroupActive(btn);
+      const item = ETHICS_LIST[idx];
+      if (!item) return;
+      const n = document.getElementById('ethic-num');
+      const t = document.getElementById('ethic-title');
+      const no = document.getElementById('ethic-notes');
+      const ex = document.getElementById('ethic-example');
+      if (n) n.textContent = item.num;
+      if (t) t.textContent = item.title;
+      if (no) no.textContent = item.notes;
+      if (ex) ex.textContent = item.example;
+    }
+
+    // Axis 8: Power & Media
+    function selectPowerConcept(idx, btn) {
+      setButtonGroupActive(btn);
+      const item = POWER_CONCEPTS[idx];
+      if (!item) return;
+      const n = document.getElementById('power-num');
+      const t = document.getElementById('power-title');
+      const d = document.getElementById('power-desc');
+      const e = document.getElementById('power-ex');
+      if (n) n.textContent = item.num;
+      if (t) t.textContent = item.title;
+      if (d) d.textContent = item.desc;
+      if (e) e.textContent = item.ex;
+    }
+
+    // Axis 9: AI Cases
+    function selectAiCase(key, btn) {
+      setButtonGroupActive(btn);
+      const item = AI_CASES[key];
+      if (!item) return;
+      const t = document.getElementById('ai-case-title');
+      const d = document.getElementById('ai-case-desc');
+      if (t) t.textContent = item.title;
+      if (d) d.textContent = item.desc;
+    }
+
+    // Axis 10: Flashcards, Glossary, Review Questions, Verify Checklist
+    function updateFlashcardUI() {
+      const item = GLOSSARY_TERMS[appState.fcIndex] || GLOSSARY_TERMS[0];
+      const counter = document.getElementById('fc-counter');
+      const num = document.getElementById('fc-num');
+      const term = document.getElementById('fc-term');
+      const meaning = document.getElementById('fc-meaning');
+      const wrap = document.getElementById('fc-answer-wrap');
+      const hint = document.getElementById('fc-hint');
+      const card = document.getElementById('flashcard-el');
+
+      if (counter) counter.textContent = `${appState.fcIndex + 1} / ${GLOSSARY_TERMS.length}`;
+      if (num) num.textContent = `مصطلح ${String(appState.fcIndex + 1).padStart(2, '0')}`;
+      if (term) term.textContent = item.term;
+      if (meaning) meaning.textContent = item.def;
+      if (wrap) wrap.hidden = !fcFlipped;
+      if (hint) hint.textContent = fcFlipped ? `اضغط لإخفاء التعريف` : `اضغط لكشف التعريف المختصر`;
+      if (card) card.setAttribute('aria-pressed', fcFlipped ? 'true' : 'false');
+    }
+
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      updateFlashcardUI();
+    }
+
+    function handleFlashcardKey(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        flipFlashcard();
+      }
+    }
+
+    function nextFlashcard() {
+      appState.fcIndex = (appState.fcIndex + 1) % GLOSSARY_TERMS.length;
+      fcFlipped = false;
+      updateFlashcardUI();
+      persistState();
+    }
+
+    function prevFlashcard() {
+      appState.fcIndex = (appState.fcIndex - 1 + GLOSSARY_TERMS.length) % GLOSSARY_TERMS.length;
+      fcFlipped = false;
+      updateFlashcardUI();
+      persistState();
+    }
+
+    function renderGlossary(query) {
+      const tbody = document.getElementById('glossary-tbody');
+      if (!tbody) return;
+      const q = (query || '').trim().toLowerCase();
+      const filtered = GLOSSARY_TERMS.filter((g) => {
+        if (!q) return true;
+        return g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q);
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="2">لا توجد مصطلحات مطابقة لعبارة البحث.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((g) => {
+        return `<tr><td><strong>${g.term}</strong></td><td>${g.def}</td></tr>`;
+      }).join('');
+    }
+
+    function filterGlossary(val) {
+      renderGlossary(val);
+    }
+
+    function renderReviewQuestions() {
+      const container = document.getElementById('review-questions-list');
+      if (!container) return;
+      container.innerHTML = REVIEW_QUESTIONS.map((item, idx) => {
+        const isDone = appState.reviewedQuestions.includes(idx);
+        const isExpanded = expandedQaSet.has(idx);
+        return `
+          <div class="qa-item">
+            <button type="button" class="qa-trigger" aria-expanded="${isExpanded ? 'true' : 'false'}" onclick="toggleQaItem(${idx}, this)">
+              <span>${item.q}</span>
+              <span class="index-num">${isDone ? 'مُراجَع' : 'اعرض الإجابة'}</span>
+            </button>
+            <div class="qa-panel" id="qa-panel-${idx}" ${isExpanded ? '' : 'hidden'}>
+              <p style="margin: var(--space-sm) 0;">${item.a}</p>
+              <button type="button" class="btn-review" aria-pressed="${isDone ? 'true' : 'false'}" onclick="toggleQuestionDone(${idx})">
+                <span>${isDone ? 'تمت مراجعة السؤال' : 'علّم السؤال كمُراجَع'}</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const countEl = document.getElementById('qa-done-count');
+      if (countEl) countEl.textContent = String(appState.reviewedQuestions.length);
+    }
+
+    function toggleQaItem(idx, btn) {
+      const panel = document.getElementById('qa-panel-' + idx);
+      if (!panel || !btn) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      if (expanded) {
+        expandedQaSet.delete(idx);
+      } else {
+        expandedQaSet.add(idx);
+      }
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      panel.hidden = expanded;
+    }
+
+    function toggleQuestionDone(idx) {
+      const pos = appState.reviewedQuestions.indexOf(idx);
+      if (pos === -1) {
+        appState.reviewedQuestions.push(idx);
+      } else {
+        appState.reviewedQuestions.splice(pos, 1);
+      }
+      renderReviewQuestions();
+      persistState();
+    }
+
+    function renderVerifyChecklist() {
+      const container = document.getElementById('verify-checklist');
+      if (!container) return;
+      container.innerHTML = VERIFY_ITEMS.map((item) => {
+        const checked = appState.checkedVerifyItems.includes(item.id);
+        return `
+          <label class="verify-item ${checked ? 'is-checked' : ''}" for="chk-${item.id}">
+            <input type="checkbox" id="chk-${item.id}" ${checked ? 'checked' : ''} onchange="toggleVerifyItem('${item.id}')">
+            <span>${item.text}</span>
+          </label>
+        `;
+      }).join('');
+
+      const countEl = document.getElementById('verify-done-count');
+      if (countEl) countEl.textContent = String(appState.checkedVerifyItems.length);
+    }
+
+    function toggleVerifyItem(id) {
+      const pos = appState.checkedVerifyItems.indexOf(id);
+      if (pos === -1) {
+        appState.checkedVerifyItems.push(id);
+      } else {
+        appState.checkedVerifyItems.splice(pos, 1);
+      }
+      renderVerifyChecklist();
+      persistState();
+    }
+
+    function setupRevealObserver() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach((s) => s.classList.add('is-visible'));
+        return;
+      }
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach((s) => obs.observe(s));
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
